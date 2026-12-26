@@ -1,0 +1,9 @@
+// Raid knowledge shared by the boss table: what you have killed, what got you, what to roll on. Shares app.js's scope.
+let BP = {}, RD = { raid: 0, done: {}, died: {}, check: {} };
+const saveRD = () => { if (!SHIP && !CH) { try { LS.set('guest/raid', RD); } catch (e) {} } else save('desk/raid', RD); };
+const nextUp = () => { const bs = FACTS.raids[RD.raid].bosses, i = bs.findIndex(b => !RD.done[b.n]); return i < 0 ? bs.length - 1 : i; };
+const fixFor = (b, n) => { const p = BP[b.n], w = n.toLowerCase().split(/[ ·(]/)[0]; return p && (p.ab.find(a => a[0].toLowerCase().includes(n.toLowerCase())) || p.ab.find(a => a[0].toLowerCase().includes(w) || a[2].toLowerCase().includes(n.toLowerCase()))); };
+const rolls = b => { const own = new Set([...Object.values(P.slots), ...(P.owned || [])]), R = FACTS.raids.find(r => r.bosses.includes(b)); return (SCAN ? SCAN.rows : []).filter(r => IT[r.id] && IT[r.id].r === (R.k === 'onyxia' ? "Onyxia's Lair" : R.n) && b.m.some(m => IT[r.id].f.includes(m)) && !own.has(r.id) && !(P.skip || []).includes(r.id) && Math.max(r.a[0], r.b[0]) >= 3); };
+const threats = b => { const own = Object.entries(RD.died[b.n] || {}).sort((x, y) => y[1] - x[1]).slice(0, 2).map(([n, c]) => [n, c]), std = ((BP[b.n] || {}).kill || []).map(n => [n, 0]), out = []; for (const [n, c] of [...own, ...std]) { const f = fixFor(b, n); if (f && !out.some(o => o[0] === f[0])) out.push([f[0], c, f[3]]); } return out.slice(0, 3); };
+const bossBy = n => { const s = String(n).toLowerCase(); for (let r = 0; r < FACTS.raids.length; r++) for (let i = 0; i < FACTS.raids[r].bosses.length; i++) { const b = FACTS.raids[r].bosses[i].n.toLowerCase(); if (s.includes(b.split(' and ')[0]) || b.includes(s)) return [r, i]; } return null; };
+const openItem = id => { location.hash = 'item'; verdict(id); };
