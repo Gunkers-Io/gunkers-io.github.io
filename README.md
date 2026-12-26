@@ -4,10 +4,9 @@
 
 Live: https://gunkers-io.github.io/
 
-- **Your raid.** Every boss against an average and a top log of your spec, in the gear you already wear. What to fix first, every spell side by side, and a 3D race.
-- **Parse.** A raid taken apart in parse colours. An example for now: your own raid comes when the benchmarks are ready.
-- **Bosses.** Each fight as a moving 3D table with your spot on it. After a wipe, tap what got you.
-- **Drill** and **Gear.** Warlocks only.
+- Type your character, pick a raid, filter on a boss.
+- Race against an average, purple or orange log, or the top 5 of your spec on that boss.
+- See when the gap opened and which spell caused it, what you missed at the pull, and watch it in 3D.
 
 The benchmarks are collected in [warlock-desk](https://github.com/Gunkers-Io/warlock-desk).
 
@@ -26,7 +25,7 @@ Answers assume level 60, raid buffs and one target for three minutes. They come 
 
 ## Build
 
-`npm i three esbuild && tools/bundle.sh` turns `src/` into `world.js`. Any static web server runs the site.
+`npm i three esbuild && tools/bundle.sh` turns `src/` into `js/`. Files called old-* are no longer used. Any static web server runs the site.
 
 ## Run it yourself
 
