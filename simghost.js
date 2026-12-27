@@ -1,5 +1,0 @@
-// Perfect play by Xn's Warlock sim, turned into the same shape as a log, so the page can race you against it. No rival logs needed.
-// Runs as a worker. In: { id, build: 'WR' | 'SD' | 'FD', dur, n }. Out: { id, sides }.
-self.window = self;
-importScripts('sim/data/consumables.js', 'sim/data/config.js', 'sim/data/talents.js', 'sim/data/spells.js', 'sim/data/races.js', 'sim/data/builds.js', 'sim/data/trinkets.js', 'sim/data/pre-bis-gear.js', 'sim/engine/stats.js', 'sim/engine/spelltable.js', 'sim/engine/rng.js', 'sim/engine/resist.js', 'sim/engine/rotation.js', 'sim/engine/sim.js', 'sim/engine/custom-builds.js', 'sim/data/items.js', 'sim/data/item-db.js', 'sim/data/pre-raid-bis.js', 'sim/data/enchant-phases.js', 'sim/app/gear-builder.js', 'sim/app/next-gear.js', 'sim/data/item-rolls.js', 'core.js', 'simside.js');
-onmessage = e => { const j = e.data; let sides, err; try { sides = simSides(WL, Desk, j); } catch (x) { err = String(x && x.message || x); } postMessage({ id: j.id, sides, err }); };

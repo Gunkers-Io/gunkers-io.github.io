@@ -3,9 +3,11 @@ import { duel } from './duel.js';
 import { CHANNEL } from './read.js';
 export const CONSUMABLE = /elixir|flask|juju|well fed|winterfall|firewater|shadow power|supreme power|fire power|frost power|greater strength|greater agility|greater arcane|mageblood|^owl|zanza|r\.o\.i\.d\.s|ground scorpok|cerebral cortex|gizzard gum|lung juice|potion|restore mana|dark rune|demonic rune|healthstone|sapper|dynamite|grenade|bomb|scroll|gift of arthas|rumsey|nightfin|dragonbreath chili|mana ruby|mana citrine|thistle tea|mighty rage/i;
 const mean = L => L.length ? L.reduce((s, v) => s + v, 0) / L.length : 0, need = n => Math.max(1, Math.ceil(n * .6));
+// a spell that hits hard and burns a little is judged by its casts, not by its burn
+const dot = x => x.up != null && x.nd >= x.hd;
 // one number per habit: ticks for a channel, uptime for a DoT, else how often. Counts are per 3 minutes
-export const measure = (x, T, t) => !x ? 0 : t === 'pet' ? (x.d ? 100 : 0) : x.ch ? x.tk / T * 180 : x.up != null ? x.up : (t === 'auto' ? x.h : x.c || x.h + x.n) / T * 180;
-export const unit = (x, t) => t === 'pet' ? 'had' : x && x.ch ? 'ticks' : x && x.up != null ? 'up' : t === 'auto' ? 'swings' : x && !x.c ? 'hits' : 'casts';
+export const measure = (x, T, t) => !x ? 0 : t === 'pet' ? (x.d ? 100 : 0) : x.ch ? x.tk / T * 180 : dot(x) ? x.up : (t === 'auto' ? x.h : x.c || x.h + x.n) / T * 180;
+export const unit = (x, t) => t === 'pet' ? 'had' : x && x.ch ? 'ticks' : x && dot(x) ? 'up' : t === 'auto' ? 'swings' : x && !x.c ? 'hits' : 'casts';
 export function group(you, foes, room, boss) {
   const D = foes.map(f => duel(you, f, room, boss)).sort((a, b) => Math.abs(a.foe.dur - you.dur) - Math.abs(b.foe.dur - you.dur)), n = D.length, own = mean(D.map(d => d.dps.you)) || 1, keys = [...new Set(D.flatMap(d => d.rows.map(r => r.k)))];
   const R = keys.map(k => { const L = D.map(d => d.rows.find(r => r.k === k)), any = L.find(r => r && r.o) || L.find(Boolean), t = any.t, y = (L.find(r => r && r.y) || {}).y, gap = mean(L.map(r => r ? r.gap : 0)), more = L.filter(r => r && r.gap > Math.max(2, own * .006)).length, used = L.filter(r => r && r.o && (r.o.c || r.o.d)).length, do_ = (D.flatMap(d => d.issues).find(i => i.k === k) || {}).do, u = unit(any.o || y, t);
