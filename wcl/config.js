@@ -3,9 +3,10 @@ export const CLIENT_ID = '01a2b377-a073-72e9-8c25-a0599a62cd6a';
 export const AUTHORIZE_URL = 'https://www.warcraftlogs.com/oauth/authorize';
 export const TOKEN_URL = 'https://www.warcraftlogs.com/oauth/token';
 
-// The only address the sign-in token is ever sent to. It serves the reports of every game version
-// (forever.warcraftlogs.com does not answer API requests).
+// The only addresses the sign-in token is ever sent to. The first serves the reports of every game version.
+// Names of Forever characters are only found on the second.
 export const API_URL = 'https://www.warcraftlogs.com/api/v2/user';
+export const NAME_URL = 'https://forever.warcraftlogs.com/api/v2/user';
 
 // The game versions a report link may name: <one of these>.warcraftlogs.com
 export const GAME_HOSTS = Object.freeze(['www', 'forever', 'vanilla', 'classic', 'fresh', 'sod']);
