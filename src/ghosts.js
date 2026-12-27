@@ -11,4 +11,7 @@ export async function real(x, i, skip) { const L = await json(`data/ghosts/${x.e
 // a spec can be played in more ways (two-handed or dual wield, with or without a melee weave): take the build that presses the same buttons as you
 const mix = p => { const M = {}, add = (k, v) => { M[k] = (M[k] || 0) + v / p.dur; }; for (const c of p.casts) if (c.t >= 0) add(p.A[c.a].k, 1); for (const d of p.dmg) if (p.A[d[1]].t === 'auto') add('swing', .5); return M; };
 export const alike = (a, b) => { const A = mix(a), B = mix(b); let ab = 0, aa = 0, bb = 0; for (const k of new Set([...Object.keys(A), ...Object.keys(B)])) { const x = Math.sqrt(A[k] || 0), y = Math.sqrt(B[k] || 0); ab += x * y; aa += x * x; bb += y * y; } return ab / Math.sqrt(aa * bb || 1); };
-export async function perfect(x, you) { const s = Math.max(40, Math.min(420, Math.round(x.dur / 20) * 20)), L = await json(`data/perfect/${sp(x).replace('/', '-')}/${s}.json`), B = L.map(b => b.l.map(q => unpack(q, x.cls, 'Perfect play'))); return B.sort((a, b) => alike(you, b[0]) - alike(you, a[0]))[0]; }
+export async function perfect(x, you) { const s = Math.max(40, Math.min(420, Math.round(x.dur / 20) * 20)), L = await json(`data/perfect/${sp(x).replace('/', '-')}/${s}.json`), B = L.map(b => b.l.map(q => unpack(q, x.cls, 'Perfect play'))); const best = B.sort((a, b) => alike(you, b[0]) - alike(you, a[0]))[0];
+  // a hunter who goes without a pet chose Lone Wolf: that is a build, not a mistake
+  const pet = p => p.A.findIndex(a => a.k === 'Pet'), i = pet(you); if (x.cls === 'Hunter' && !(i >= 0 && you.dmg.some(d => d[1] === i))) for (const q of best) { const n = pet(q); q.dmg = q.dmg.filter(d => d[1] !== n); }
+  return best; }
