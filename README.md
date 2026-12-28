@@ -12,6 +12,10 @@ The benchmarks are collected in [warlock-desk](https://github.com/Gunkers-Io/war
 
 You sign in on Warcraft Logs' own page. Everything runs and stays in your browser.
 
+## Log review
+
+[review.html](https://gunkers-io.github.io/review.html): paste a raid and get the same page for every boss. `src/review-load.js` reads Warcraft Logs, `src/review-core.js` holds the rules (no page code), `src/review.js` draws. `tools/logs.mjs` turns the nightly kills into the parse table (`data/logs`). `review-barrow.json` and `review-hyjal.json` are the example.
+
 ## Import your character
 
 1. Install the [SimulationCraft addon](https://www.curseforge.com/wow/addons/simulationcraft) and type `/simc` in game.
