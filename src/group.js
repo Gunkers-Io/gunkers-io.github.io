@@ -1,7 +1,10 @@
 // You against a group of logs, not one. Pure functions, no page code.
 import { duel } from './duel.js';
 import { CHANNEL } from './read.js';
-export const CONSUMABLE = /elixir|flask|juju|well fed|winterfall|firewater|shadow power|supreme power|fire power|frost power|greater strength|greater agility|greater arcane|mageblood|^owl|zanza|r\.o\.i\.d\.s|ground scorpok|cerebral cortex|gizzard gum|lung juice|potion|restore mana|dark rune|demonic rune|healthstone|sapper|dynamite|grenade|bomb|scroll|gift of arthas|rumsey|nightfin|dragonbreath chili|mana ruby|mana citrine|thistle tea|mighty rage/i;
+export const CONSUMABLE = /elixir|flask|juju|well fed|winterfall|firewater|shadow power|supreme power|fire power|frost power|greater strength|greater agility|greater arcane|mageblood|^owl|zanza|r\.o\.i\.d\.s|ground scorpok|cerebral cortex|gizzard gum|lung juice|potion|restore mana|dark rune|demonic rune|healthstone|sapper|dynamite|grenade|bomb|scroll|gift of arthas|rumsey|nightfin|dragonbreath chili|mana ruby|mana citrine|thistle tea|mighty rage|distilled wisdom|chromatic resistance|greater armor|greater intellect|kreeg's|sunfruit|gordok/i;
+// the log names a buff, not the bottle: Flask of Supreme Power shows up as "Supreme Power". Checked on 521 pulls of three raids
+const BOTTLE = { 'Supreme Power': 'Flask of Supreme Power', 'Distilled Wisdom': 'Flask of Distilled Wisdom', 'Chromatic Resistance': 'Flask of Chromatic Resistance', 'Well Fed': 'Food' };
+export const bottle = k => BOTTLE[k] || k, kindOf = k => k === 'Well Fed' ? 'food' : /^flask/i.test(bottle(k)) ? 'flask' : /rumsey|kreeg|gordok|sunfruit|gift of arthas/i.test(k) ? 'extra' : 'elixir';
 const mean = L => L.length ? L.reduce((s, v) => s + v, 0) / L.length : 0, need = n => Math.max(1, Math.ceil(n * .6));
 // a spell that hits hard and burns a little is judged by its casts, not by its burn
 const dot = x => x.up != null && x.nd >= x.hd;
