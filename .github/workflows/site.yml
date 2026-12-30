@@ -31,6 +31,7 @@ jobs:
           mkdir -p /tmp/site/data; for b in benchmarks perfect models; do git clone -q --depth 1 --branch $b https://github.com/Gunkers-Io/warlock-desk /tmp/$b; done
           test -f /tmp/perfect/index.json && mkdir /tmp/site/data/perfect && cp -r /tmp/perfect/index.json /tmp/perfect/*-* /tmp/site/data/perfect/
           test -f /tmp/models/index.json && mkdir /tmp/site/data/models && cp -r /tmp/models/index.json /tmp/models/3* /tmp/site/data/models/
+          test -f /tmp/models/builds/index.json && cp -r /tmp/models/builds /tmp/site/data/builds
           if [ -d /tmp/benchmarks/ghosts ]; then cp -r /tmp/benchmarks/ghosts /tmp/site/data/ghosts; else mkdir /tmp/site/data/ghosts; echo '{"v":1,"b":{}}' > /tmp/site/data/ghosts/index.json; fi
           node tools/logs.mjs /tmp/benchmarks /tmp/site/data/logs
           du -sh /tmp/site/data/*
