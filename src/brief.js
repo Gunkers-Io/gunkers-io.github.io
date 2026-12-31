@@ -5,4 +5,6 @@ export const file = (enc, cls, spec) => load(`data/brief/${zone(enc)}/${cls}-${S
 const triples = (F, L, f) => { const o = {}; for (let i = 0; i < L.length; i += 3) { const n = F.N[L[i]], r = o[n[0]] ||= f(n); r[0] += L[i + 1]; r[1] += L[i + 2]; } return o; };
 // fills x with its logs, the way groupsOf() in boss-view.js does from the full ones. Answers null when the short file isn't there
 export async function groups(who, x) { const F = await file(x.enc, x.cls, buildOf(x) || x.spec), B = F && F.b[x.enc]; if (!F) return null; const me = code32(who.name), G = [[], [], [], []], seen = new Set(), all = []; if (B) { B.g.forEach((L, i) => { G[i] = L.filter(s => !(s[0][0] === who.code && (s[0][2] === me || (buildOf(x) && s[0][2] == null)))).map(s => ({ dps: s[1], dur: s[2], died: s[3], sum: triples(F, s[4], n => [0, 0, n[2] || undefined, n[1]]), casts: s[5].map(a => ({ k: F.N[a][0] })) })); }); for (const f of G.flat()) { const k = f.dps + ':' + f.dur; if (!seen.has(k)) { seen.add(k); all.push(f); } } }
+  // elixirs and food most of the better logs had at the pull
+  x._w = (B && B.w) || [];
   x._l = B ? B.l.map(l => ({ q: l[0], t: l[1], x: l[2], pet: l[3], s: Object.fromEntries(Object.entries(triples(F, l[4], () => [0, 0])).map(([k, v]) => [k, [v[0], 1, v[1], 0]])) })) : []; G[NEXT] = all.length > (buildOf(x) ? 0 : 2) ? above(x.you, all) : []; return x._g = G; }
