@@ -37,6 +37,7 @@ jobs:
           node tools/logs.mjs /tmp/benchmarks /tmp/site/data/logs
           node tools/brief.mjs /tmp/site/data
           node tools/cons.mjs /tmp/benchmarks /tmp/site/data
+          node tools/rank.mjs /tmp/benchmarks /tmp/site/data
           du -sh /tmp/site/data/*
       - uses: actions/upload-pages-artifact@v3
         with: { path: /tmp/site }

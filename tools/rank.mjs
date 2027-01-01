@@ -1,0 +1,6 @@
+// How many of the logs in a parse band are clean, per boss: data/brief/rank.json. So everybody's parse can be counted again without bugged kills, stacked Power Infusion and the Pendulum of Doom
+// node tools/rank.mjs <benchmarks folder> <site data folder>
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'; import { join } from 'node:path'; import { bookOf, bad, AXE } from './clean.mjs';
+const [, , src, D] = process.argv, B = bookOf(src), TO = [25, 50, 75, 90, 95, 101], out = {};
+for (const e of readdirSync(join(src, 'kills'))) { const n = TO.map(() => 0), c = TO.map(() => 0); for (const f of readdirSync(join(src, 'kills', e))) { const d = JSON.parse(readFileSync(join(src, 'kills', e, f), 'utf8')), x = B[d.code + '-' + d.fight]; if (x === undefined || x === -1) continue; for (const p of d.players) { if (p.role !== 'dps' || p.pct == null) continue; const i = TO.findIndex(t => p.pct < t); n[i]++; if (!bad(B, d.code, d.fight, p.p) && !(p.cls === 'Hunter' && (p.gear || []).some(g => g[1] === AXE))) c[i]++; } } const s = n.map((v, i) => v >= 10 ? Math.round(1000 * c[i] / v) / 1000 : 1); if (s.some(v => v < 1)) out[e] = s; }
+mkdirSync(join(D, 'brief'), { recursive: true }); writeFileSync(join(D, 'brief', 'rank.json'), JSON.stringify(out)); console.log('clean share per parse band', JSON.stringify(out));

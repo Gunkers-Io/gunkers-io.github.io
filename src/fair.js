@@ -12,3 +12,9 @@ export function fair(x) { if (x.cls !== 'Warlock' || x.pct == null) return null;
   const q = find(curve((q, v) => v * (1 - share(q))), d * (1 - mine)) - find(curve((q, v) => v), d); return { enc: x.enc, uid: x.uid, s: x.s, used: mine > .005, part: part_, raw: x.pct, q: Math.max(0, Math.min(100, Math.round(x.pct + q))) }; }
 // one raider: what changed, and on which bosses
 export function fairOf(R) { const L = (R || []).map(r => r.x).filter(x => x.kill).map(fair).filter(Boolean); if (!L.length) return null; const U = L.filter(f => f.used); return { L, used: U }; }
+// the same for everybody else: a parse counted again without the cheese of OTHER players. c: clean share of the logs per parse band (tools/rank.mjs)
+const TO = [25, 50, 75, 90, 95, 100], under = (c, q) => { let s = 0, a = 0; for (let i = 0; i < 6; i++) { s += c[i] * Math.max(0, Math.min(q, TO[i]) - a); a = TO[i]; } return s; };
+export function rerank(x, c, q = x.pct) { if (q == null) return null; let v = q;
+  // Warlocks who did not summon: who stood above them only because of an Infernal, and would not without it?
+  if (x.cls === 'Warlock' && part(x.you) <= .005) { const d = x.you.dps || x.wcl, L = (x._l || []).filter(l => l.q != null && l.q < 99).map(l => { const all = (l.pet || 0) + Object.values(l.s || {}).reduce((a, r) => a + r[0], 0), t = Object.entries(l.s || {}).reduce((a, [k, r]) => a + (TRICK.test(k) ? r[0] : 0), 0); return { q: l.q, d: l.d || all, p: all ? t / all : 0 }; }).sort((a, b) => a.q - b.q), T = (x._g && x._g[3]) || []; if (d) { L.forEach((l, i) => { const lo = i ? (L[i - 1].q + l.q) / 2 : 0, hi = i < L.length - 1 ? (l.q + L[i + 1].q) / 2 : 99; if (l.q > q && l.p > .005 && l.d * (1 - l.p) < d) v += hi - lo; }); for (const g of T) { const p = part(g); if (p > .005 && g.dps * (1 - p) < d) v += 1 / T.length; } } }
+  if (c) v = 100 * under(c, v) / under(c, 100); return Math.max(0, Math.min(q >= 100 ? 100 : 99, Math.round(v))); }
