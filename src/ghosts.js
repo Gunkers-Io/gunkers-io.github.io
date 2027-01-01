@@ -1,5 +1,5 @@
 // The saved ghosts: real logs (read every night) and perfect play (simulated every night), for every damage spec. No Warcraft Logs points needed.
-const KEY = ['50', '75', '95', 'top'], one = s => String(s || '').replace(/\s/g, ''), J = {}, json = u => J[u] || (J[u] = fetch(u).then(r => { if (!r.ok) throw new Error('Saved logs could not be loaded.'); return r.json(); }).catch(e => { delete J[u]; throw e; }));
+const KEY = ['50', '75', '95', 'top'], one = s => String(s || '').replace(/\s/g, ''), J = {}, json = u => J[u] || (J[u] = fetch(u + (u.startsWith('data/') ? new URL(import.meta.url).search : '')).then(r => { if (!r.ok) throw new Error('Saved logs could not be loaded.'); return r.json(); }).catch(e => { delete J[u]; throw e; }));
 export const sp = x => x.cls + '/' + one(x.spec);
 // Warcraft Logs only knows the tree with the most points. A build that plays differently gets its own comparison: a Shockadin is not a Ret paladin
 const BUILD = { 'Paladin/Retribution': ['Shockadin', 'Holy Shock'] };
