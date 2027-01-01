@@ -1,7 +1,9 @@
 // The comparison logs in short (tools/brief.mjs): one small file per spec and raid, so a phone has them in a second
 import { above, NEXT } from './review-core.js'; import { buildOf } from './ghosts.js';
 const zone = e => e >= 3483 && e <= 3491 ? 'barrow' : e >= 3337 && e <= 3349 ? 'hyjal' : 'other', J = {}, load = u => J[u] ||= fetch(u).then(r => { if (!r.ok) throw new Error('not there'); return r.json(); }).catch(() => { setTimeout(() => { delete J[u]; }, 2e4); return null; }), code32 = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
-export const file = (enc, cls, spec) => load(`data/brief/${zone(enc)}/${cls}-${String(spec).replace(/\s/g, '')}.json`);
+// the table belongs to one version of score.js: an older copy in the browser gives wrong scores, so it is asked for with the version of this page
+export const VER = new URL(import.meta.url).search;
+export const file = (enc, cls, spec) => load(`data/brief/${zone(enc)}/${cls}-${String(spec).replace(/\s/g, '')}.json${VER}`);
 // better than how many logs of the same spec? On this boss, or over the whole raid when this boss has too few. thin: too few logs
 export async function share(x, v) { const F = await file(x.enc, x.cls, buildOf(x) || x.spec), b = F && F.b[x.enc] && F.b[x.enc].r, R = b || (F && F.r); if (!R || v == null) return null; const S = R.s; if (v <= S[0]) return { p: 1, thin: R.n < (b ? 25 : 50), pool: !b, of: R.n }; if (v >= S[20]) return { p: 99, thin: R.n < (b ? 25 : 50), pool: !b, of: R.n }; let lo = 0, hi = 20; while (S[lo + 1] < v) lo++; while (S[hi - 1] > v) hi--; const p = S[hi] === S[lo] ? (lo + hi) / 2 : lo + (hi - lo) * (v - S[lo]) / (S[hi] - S[lo]); return { p: Math.max(1, Math.min(99, Math.round(p * 5))), thin: R.n < (b ? 25 : 50), pool: !b, of: R.n }; }
 const triples = (F, L, f) => { const o = {}; for (let i = 0; i < L.length; i += 3) { const n = F.N[L[i]], r = o[n[0]] ||= f(n); r[0] += L[i + 1]; r[1] += L[i + 2]; } return o; };
