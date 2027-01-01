@@ -12,9 +12,15 @@ export function fair(x) { if (x.cls !== 'Warlock' || x.pct == null) return null;
   const q = find(curve((q, v) => v * (1 - share(q))), d * (1 - mine)) - find(curve((q, v) => v), d); return { enc: x.enc, uid: x.uid, s: x.s, used: mine > .005, part: part_, raw: x.pct, q: Math.max(0, Math.min(100, Math.round(x.pct + q))) }; }
 // one raider: what changed, and on which bosses
 export function fairOf(R) { const L = (R || []).map(r => r.x).filter(x => x.kill).map(fair).filter(Boolean); if (!L.length) return null; const U = L.filter(f => f.used); return { L, used: U }; }
-// the same for everybody else: a parse counted again without the cheese of OTHER players. c: clean share of the logs per parse band (tools/rank.mjs)
+// ---- a parse counted again with every Infernal taken out, the raider's own and everybody else's, and everybody ranked again
+// c: clean share of the logs per parse band, for bugged kills and the rest (tools/rank.mjs)
 const TO = [25, 50, 75, 90, 95, 100], under = (c, q) => { let s = 0, a = 0; for (let i = 0; i < 6; i++) { s += c[i] * Math.max(0, Math.min(q, TO[i]) - a); a = TO[i]; } return s; };
-export function rerank(x, c, q = x.pct) { if (q == null) return null; let v = q;
-  // Warlocks who did not summon: who stood above them only because of an Infernal, and would not without it?
-  if (x.cls === 'Warlock' && part(x.you) <= .005) { const d = x.you.dps || x.wcl, L = (x._l || []).filter(l => l.q != null && l.q < 99).map(l => { const all = (l.pet || 0) + Object.values(l.s || {}).reduce((a, r) => a + r[0], 0), t = Object.entries(l.s || {}).reduce((a, [k, r]) => a + (TRICK.test(k) ? r[0] : 0), 0); return { q: l.q, d: l.d || all, p: all ? t / all : 0 }; }).sort((a, b) => a.q - b.q), T = (x._g && x._g[3]) || []; if (d) { L.forEach((l, i) => { const lo = i ? (L[i - 1].q + l.q) / 2 : 0, hi = i < L.length - 1 ? (l.q + L[i + 1].q) / 2 : 99; if (l.q > q && l.p > .005 && l.d * (1 - l.p) < d) v += hi - lo; }); for (const g of T) { const p = part(g); if (p > .005 && g.dps * (1 - p) < d) v += 1 / T.length; } } }
-  if (c) v = 100 * under(c, v) / under(c, 100); return Math.max(0, Math.min(q >= 100 ? 100 : 99, Math.round(v))); }
+const shareOf = l => { const all = (l.pet || 0) + Object.values(l.s || {}).reduce((a, r) => a + r[0], 0), t = Object.entries(l.s || {}).reduce((a, [k, r]) => a + (TRICK.test(k) ? r[0] : 0), 0); return [all, all ? t / all : 0]; };
+// where a number stands in a weighted list: [dps, weight] > 0 to 100, straight between two logs
+const stand = (L, d) => { const S = [...L].sort((a, b) => a[0] - b[0]), sum = S.reduce((a, x) => a + x[1], 0); let c = 0; const P = S.map(x => { const at = c + x[1] / 2; c += x[1]; return [x[0], 100 * at / sum]; }); if (d <= P[0][0]) return P[0][1] * d / P[0][0]; for (let i = 1; i < P.length; i++) if (d <= P[i][0]) { const [a, b] = [P[i - 1], P[i]]; return a[1] + (b[1] - a[1]) * (d - a[0]) / Math.max(1, b[0] - a[0]); } return 100; };
+export function rerank(x, c) { const q = x.pct; if (q == null) return null; let v = q;
+  if (x.cls === 'Warlock') { const d = x.you.dps || x.wcl, L = (x._l || []).filter(l => l.q != null && l.q < 99).map(l => { const [all, p] = shareOf(l), y = l.d || all; return { q: l.q, d: y, k: y * (1 - p) }; }).filter(l => l.d > 0).sort((a, b) => a.q - b.q), T = ((x._g && x._g[3]) || []).filter(g => g.dps), mine = part(x.you);
+    if (d && T.length && L.length >= 3) { // every log stands for the parses around it, the five best ones for the last percent
+      const W = [...L.map((l, i) => [l.d, l.k, (i < L.length - 1 ? (l.q + L[i + 1].q) / 2 : 99) - (i ? (L[i - 1].q + l.q) / 2 : 0)]), ...T.map(g => [g.dps, g.dps * (1 - part(g)), 1 / T.length])];
+      if (mine > .005 || W.some(w => w[1] < w[0] * .995)) v = q + stand(W.map(w => [w[1], w[2]]), d * (1 - mine)) - stand(W.map(w => [w[0], w[2]]), d); } else if (mine > .005) return null; }
+  if (c) v = 100 * under(c, Math.max(0, v)) / under(c, 100); return Math.max(0, Math.min(q >= 100 ? 100 : 99, Math.round(v))); }
