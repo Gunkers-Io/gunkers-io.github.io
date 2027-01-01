@@ -1,0 +1,583 @@
+{
+ "Druid-Restoration": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Swiftmend",
+    "h": "Swiftmend more often",
+    "why": "An instant heal. Your Rejuvenation keeps ticking after it.",
+    "cd": 15,
+    "hold": "Nobody needs the heal",
+    "strong": 43.1,
+    "middle": 35.5,
+    "unit": "% of possible uses",
+    "separates": "weak",
+    "soft": 1,
+    "n": [
+     43,
+     36
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Nature's Swiftness",
+    "h": "Use Nature's Swiftness",
+    "why": "An instant big heal, left unused in many fights.",
+    "cd": 180,
+    "hold": "Kept for somebody about to die",
+    "strong": 56.7,
+    "middle": 33.3,
+    "unit": "% of possible uses",
+    "separates": "weak",
+    "soft": 1,
+    "n": [
+     57,
+     33
+    ]
+   },
+   {
+    "t": "dot",
+    "k": "Rejuvenation",
+    "on": "ally",
+    "h": "No early Rejuvenation",
+    "why": "A new one restarts the clock, so the running tick is lost.",
+    "dur": 15,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0,
+    "good": 3,
+    "strong": 4.6,
+    "middle": 2.1,
+    "unit": "% of casts with more than 3 s left on that player",
+    "separates": "weak"
+   }
+  ],
+  "notes": "Not kept: Wild Growth (cooldown 8 s, 21/21/20% of possible uses in all thirds), early Regrowth (27 s, its direct heal makes an early one right), Barkskin. Bloom could not be checked. Swiftmend came back after 12 to 14 s in a few logs, reason unknown, so never call 13 to 15 s late. Strong and middle are thirds by share of the raid's healing in the full logs, because the healer parse in the kills is a DAMAGE parse. \"extra\" holds a check of type idle, which is not in the schema: src/role-core.js already finds those pauses.",
+  "extra": [
+   {
+    "t": "idle",
+    "h": "Cast when somebody is low",
+    "why": "Somebody was under half health and you cast nothing, with mana left.",
+    "low": 50,
+    "gap": 3,
+    "mana_gte": 10,
+    "strong": 82.3,
+    "middle": 82.0,
+    "weakest": 87.8,
+    "unit": "% of those seconds spent casting",
+    "separates": "weak",
+    "proof": "thirds 82.3/82.0/87.8 (n 15/13/14), p 0.934, top two thirds against the lowest p 0.076. Checked every half second, health not older than 3 s, own mana over 10%."
+   }
+  ]
+ },
+ "Priest-Discipline": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Power Infusion",
+    "h": "Power Infusion on cooldown",
+    "why": "A free buff for a damage dealer, every three minutes.",
+    "cd": 180,
+    "hold": "Lined up with the other player's cooldowns",
+    "strong": 86.4,
+    "middle": 59.1,
+    "unit": "% of possible uses",
+    "separates": "weak",
+    "n": [
+     86,
+     59
+    ]
+   },
+   {
+    "t": "dot",
+    "k": "Renew",
+    "on": "ally",
+    "h": "No early Renew",
+    "why": "A new one restarts the clock, so the running tick is lost.",
+    "dur": 15,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0,
+    "good": 3,
+    "strong": 0.0,
+    "middle": 2.1,
+    "unit": "% of casts with more than 3 s left on that player",
+    "separates": "weak"
+   }
+  ],
+  "notes": "Only 39 full logs and 68 kills. Not kept: Penance (a press writes 3 events one second apart; starts are at least 12 s apart; strong logs use it no more often: 51/50/54%), Inner Focus and potions (no difference), Power Word: Shield (the log shows no remaining shield or end, and strong logs put it on the same player after 15 to 25 s), Renewed Hope and Divine Aegis. Strong and middle are thirds by share of the raid's healing in the full logs, because the healer parse in the kills is a DAMAGE parse. \"extra\" holds a check of type idle, which is not in the schema: src/role-core.js already finds those pauses.",
+  "extra": [
+   {
+    "t": "idle",
+    "h": "Cast when somebody is low",
+    "why": "Somebody was under half health and you cast nothing, with mana left.",
+    "low": 50,
+    "gap": 3,
+    "mana_gte": 10,
+    "strong": 91.3,
+    "middle": 82.3,
+    "weakest": 87.4,
+    "unit": "% of those seconds spent casting",
+    "separates": "weak",
+    "proof": "thirds 91.3/82.3/87.4 (n 10/10/11), p 0.118, top two thirds against the lowest p 0.905. Checked every half second, health not older than 3 s, own mana over 10%."
+   }
+  ]
+ },
+ "Priest-Holy": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Prayer of Mending",
+    "h": "Prayer of Mending on cooldown",
+    "why": "Strong healers keep it jumping all fight.",
+    "cd": 10,
+    "hold": "The raid takes no damage",
+    "strong": 71.2,
+    "middle": 56.1,
+    "unit": "% of possible uses",
+    "separates": "clear",
+    "n": [
+     71,
+     56
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Inner Focus",
+    "h": "Use Inner Focus",
+    "why": "A free heal. Most priests spend it on Prayer of Healing.",
+    "cd": 180,
+    "hold": null,
+    "strong": 56.5,
+    "middle": 45.8,
+    "unit": "% of possible uses",
+    "separates": "weak",
+    "n": [
+     56,
+     46
+    ]
+   },
+   {
+    "t": "dot",
+    "k": "Renew",
+    "on": "ally",
+    "h": "No early Renew",
+    "why": "A new one restarts the clock, so the running tick is lost.",
+    "dur": 15,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0,
+    "good": 3,
+    "strong": 3.7,
+    "middle": 3.6,
+    "unit": "% of casts with more than 3 s left on that player",
+    "separates": "weak"
+   }
+  ],
+  "notes": "Not kept: Power Word: Shield (remaining shield is not in the data), overhealing, which heal to pick. Strong and middle are thirds by share of the raid's healing in the full logs, because the healer parse in the kills is a DAMAGE parse. \"extra\" holds a check of type idle, which is not in the schema: src/role-core.js already finds those pauses.",
+  "extra": [
+   {
+    "t": "idle",
+    "h": "Cast when somebody is low",
+    "why": "Somebody was under half health and you cast nothing, with mana left.",
+    "low": 50,
+    "gap": 3,
+    "mana_gte": 10,
+    "strong": 90.4,
+    "middle": 82.5,
+    "weakest": 80.9,
+    "unit": "% of those seconds spent casting",
+    "separates": "clear",
+    "proof": "thirds 90.4/82.5/80.9 (n 21/22/22), p 0.040, top two thirds against the lowest p 0.125. Checked every half second, health not older than 3 s, own mana over 10%."
+   }
+  ]
+ },
+ "Paladin-Holy": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Divine Favor",
+    "h": "Use Divine Favor",
+    "why": "A free button every two minutes, mostly spent on Holy Light.",
+    "cd": 120,
+    "hold": null,
+    "strong": 55.6,
+    "middle": 35.2,
+    "unit": "% of possible uses",
+    "separates": "weak",
+    "n": [
+     56,
+     35
+    ]
+   }
+  ],
+  "notes": "Few logs (30), so all of it is thin. Light's Vigil gives an extra Holy Shock: gaps under 9 s almost all follow it, so an extra Holy Shock is not an error. Not kept: Light's Vigil (23/23/14%), Judgement (only the damage parse rewards it), Infusion of Light (buff not in the data, no faster Flash of Light seen after Holy Shock). Strong and middle are thirds by share of the raid's healing in the full logs, because the healer parse in the kills is a DAMAGE parse. \"extra\" holds a check of type idle, which is not in the schema: src/role-core.js already finds those pauses.",
+  "extra": [
+   {
+    "t": "idle",
+    "h": "Cast when somebody is low",
+    "why": "Somebody was under half health and you cast nothing, with mana left.",
+    "low": 50,
+    "gap": 3,
+    "mana_gte": 10,
+    "strong": 89.3,
+    "middle": 83.5,
+    "weakest": 62.3,
+    "unit": "% of those seconds spent casting",
+    "separates": "only the lowest third",
+    "proof": "thirds 89.3/83.5/62.3 (n 9/9/9), p 0.410, top two thirds against the lowest p 0.003. Checked every half second, health not older than 3 s, own mana over 10%."
+   }
+  ]
+ },
+ "Shaman-Restoration": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Nature's Swiftness",
+    "h": "Use Nature's Swiftness",
+    "why": "An instant big heal, left unused in many fights.",
+    "cd": 180,
+    "hold": "Kept for somebody about to die",
+    "strong": 65.4,
+    "middle": 30.8,
+    "unit": "% of possible uses",
+    "separates": "weak",
+    "soft": 1,
+    "n": [
+     65,
+     31
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Mana Tide Totem",
+    "h": "Drop Mana Tide",
+    "why": "Mana for your whole group, unused in one fight of four.",
+    "cd": 300,
+    "hold": "Your group still has most of its mana",
+    "strong": 76.9,
+    "middle": 69.2,
+    "unit": "% of possible uses",
+    "separates": "weak",
+    "soft": 1,
+    "n": [
+     77,
+     69
+    ]
+   }
+  ],
+  "notes": "Not kept: Water Shield (no buff end in the data), Chain Heal targets, Flame Shock and Searing Totem (only the damage parse rewards them), Earth Shield (never seen). Riptide (cooldown 8 s, 48/48/39% of possible uses, no difference; 15 s, tick every 3 s; strong logs recast it early more often, so that is no error). Strong and middle are thirds by share of the raid's healing in the full logs, because the healer parse in the kills is a DAMAGE parse. \"extra\" holds a check of type idle, which is not in the schema: src/role-core.js already finds those pauses.",
+  "extra": [
+   {
+    "t": "idle",
+    "h": "Cast when somebody is low",
+    "why": "Somebody was under half health and you cast nothing, with mana left.",
+    "low": 50,
+    "gap": 3,
+    "mana_gte": 10,
+    "strong": 84.0,
+    "middle": 82.7,
+    "weakest": 75.0,
+    "unit": "% of those seconds spent casting",
+    "separates": "weak",
+    "proof": "thirds 84.0/82.7/75.0 (n 13/12/13), p 0.801, top two thirds against the lowest p 0.097. Checked every half second, health not older than 3 s, own mana over 10%."
+   }
+  ]
+ },
+ "Warrior-Protection": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Shield Block",
+    "h": "Shield Block on cooldown",
+    "why": "Under it crushing blows almost never happen.",
+    "cd": 5,
+    "hold": "The boss hits somebody else",
+    "strong": 62.1,
+    "middle": 54.2,
+    "unit": "% of possible uses",
+    "separates": "clear",
+    "n": [
+     62,
+     54
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Revenge",
+    "h": "Revenge on cooldown",
+    "why": "Strong tanks press it far more often.",
+    "cd": 5,
+    "hold": "Only lights up after a block, dodge or parry",
+    "strong": 47.2,
+    "middle": 37.1,
+    "unit": "% of possible uses",
+    "separates": "clear",
+    "n": [
+     47,
+     37
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Shield Slam",
+    "h": "Shield Slam on cooldown",
+    "why": "Your main attack. Every late press is lost threat.",
+    "cd": 6,
+    "hold": "No rage, or the boss hits somebody else",
+    "strong": 71.4,
+    "middle": 63.4,
+    "unit": "% of possible uses",
+    "separates": "clear",
+    "n": [
+     71,
+     63
+    ]
+   },
+   {
+    "t": "dot",
+    "k": "Thunder Clap",
+    "h": "Thunder Clap stays up",
+    "why": "It drops off the boss in weaker logs.",
+    "dur": 30,
+    "tick": null,
+    "clip": false,
+    "perfect": 30,
+    "good": 30,
+    "strong": 73.1,
+    "middle": 68.6,
+    "unit": "uptime %",
+    "separates": "weak",
+    "n": [
+     73,
+     69
+    ]
+   },
+   {
+    "t": "cast",
+    "k": "Shield Slam",
+    "h": "No empty seconds",
+    "why": "Strong tanks always press something, a Sunder if nothing else.",
+    "rules": [
+     {
+      "if": {
+       "gap_gte": 4
+      },
+      "g": "bad",
+      "say": "Nothing pressed for four seconds before this"
+     },
+     {
+      "if": {
+       "gap_gte": 3
+      },
+      "g": "ok",
+      "say": "Three empty seconds before this"
+     },
+     {
+      "g": "perfect",
+      "say": "No pause before it"
+     }
+    ],
+    "strong": 2.8,
+    "middle": 10.9,
+    "unit": "% of presses after 3+ s of nothing",
+    "separates": "clear",
+    "n": [
+     97,
+     89
+    ]
+   }
+  ],
+  "notes": "Not kept: Demoralizing Shout (45 s; strong logs have it up less), Sunder Armor (98 against 96%), Shield Wall, Last Stand, Bloodrage (no difference). Heroic Strike: 9.4 against 6.3 a minute, the biggest gap with Revenge, but rage is not in the data, so no rage limit could be set. The tank parse is a damage parse: these checks measure threat and effort, not survival."
+ },
+ "Druid-Guardian": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Maul",
+    "h": "Maul on every swing",
+    "why": "Strong bears have it queued on more swings.",
+    "cd": 2.5,
+    "hold": "Too little rage",
+    "strong": 61.2,
+    "middle": 42.1,
+    "unit": "% of possible uses",
+    "separates": "clear",
+    "n": [
+     61,
+     42
+    ]
+   },
+   {
+    "t": "cast",
+    "k": "Lacerate",
+    "h": "No empty seconds",
+    "why": "Strong bears fill every gap.",
+    "rules": [
+     {
+      "if": {
+       "gap_gte": 4
+      },
+      "g": "bad",
+      "say": "Nothing pressed for four seconds before this"
+     },
+     {
+      "if": {
+       "gap_gte": 3
+      },
+      "g": "ok",
+      "say": "Three empty seconds before this"
+     },
+     {
+      "g": "perfect",
+      "say": "No pause before it"
+     }
+    ],
+    "strong": 2.2,
+    "middle": 7.2,
+    "unit": "% of presses after 3+ s of nothing",
+    "separates": "clear",
+    "n": [
+     98,
+     93
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Primal Bite",
+    "h": "Primal Bite on cooldown",
+    "why": "Your hardest hitting button, ready every six seconds.",
+    "cd": 6,
+    "hold": "Too little rage, or you are in cat form",
+    "strong": 57.1,
+    "middle": 51.6,
+    "unit": "% of possible uses",
+    "separates": "clear",
+    "n": [
+     57,
+     52
+    ]
+   }
+  ],
+  "notes": "Not kept: Faerie Fire (40 s), Demoralizing Roar (30 s, strong logs use it less), Barkskin (60 s) and Frenzied Regeneration (180 s, no difference). Rage is not in the data. The tank parse is a damage parse: these checks measure threat and effort, not survival."
+ },
+ "Paladin-Protection": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Judgement",
+    "h": "Judgement on cooldown",
+    "why": "The button that separates strong from middle most.",
+    "cd": 8,
+    "hold": "Out of range",
+    "strong": 71.4,
+    "middle": 58.0,
+    "unit": "% of possible uses",
+    "separates": "clear",
+    "n": [
+     71,
+     58
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Consecration",
+    "h": "Consecration on cooldown",
+    "why": "Hits everything around you, every eight seconds.",
+    "cd": 8,
+    "hold": "The boss is moving, or mana is short",
+    "strong": 65.4,
+    "middle": 50.9,
+    "unit": "% of possible uses",
+    "separates": "clear",
+    "n": [
+     65,
+     51
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Holy Shield",
+    "h": "Holy Shield on cooldown",
+    "why": "It lasts ten seconds and is ready again after ten.",
+    "cd": 10,
+    "hold": "The boss hits somebody else",
+    "strong": 67.3,
+    "middle": 57.3,
+    "unit": "% of possible uses",
+    "separates": "clear",
+    "n": [
+     67,
+     57
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Swift Judgement",
+    "h": "Swift Judgement every minute",
+    "why": "One in ten never presses it.",
+    "cd": 60,
+    "hold": null,
+    "strong": 65.7,
+    "middle": 49.3,
+    "unit": "% of possible uses",
+    "separates": "clear",
+    "n": [
+     66,
+     49
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Holy Strike",
+    "h": "Holy Strike on cooldown",
+    "why": "Your most used attack, ready every six seconds.",
+    "cd": 6,
+    "hold": "Out of range",
+    "strong": 75.1,
+    "middle": 68.5,
+    "unit": "% of possible uses",
+    "separates": "clear",
+    "n": [
+     75,
+     68
+    ]
+   },
+   {
+    "t": "cast",
+    "k": "Holy Strike",
+    "h": "No empty seconds",
+    "why": "Strong tanks leave fewer holes between buttons.",
+    "rules": [
+     {
+      "if": {
+       "gap_gte": 4
+      },
+      "g": "bad",
+      "say": "Nothing pressed for four seconds before this"
+     },
+     {
+      "if": {
+       "gap_gte": 3
+      },
+      "g": "ok",
+      "say": "Three empty seconds before this"
+     },
+     {
+      "g": "perfect",
+      "say": "No pause before it"
+     }
+    ],
+    "strong": 17.2,
+    "middle": 25.5,
+    "unit": "% of presses after 3+ s of nothing",
+    "separates": "clear",
+    "n": [
+     83,
+     74
+    ]
+   }
+  ],
+  "notes": "Not kept: seals (length and use by Judgement not in the data), Templar's Bulwark. Holy Shield does not stop crushing blows: 110 of 1783 swings with it, 97 of 1735 without, so do not say it does. The tank parse is a damage parse: these checks measure threat and effort, not survival."
+ }
+}

@@ -1,0 +1,792 @@
+{
+ "Warlock-Affliction": {
+  "checks": [
+   {
+    "t": "cast",
+    "k": "Wrack",
+    "h": "Wrack with all DoTs up",
+    "why": "While Wrack channels, your DoTs tick twice as fast.",
+    "rules": [
+     {
+      "if": {
+       "nodot": "Corruption"
+      },
+      "g": "bad",
+      "say": "Corruption was missing. Put it up first."
+     },
+     {
+      "if": {
+       "nodot": "Bane of Agony",
+       "dot": "Bane of Doom"
+      },
+      "g": "ok",
+      "say": "Bane of Doom does not speed up."
+     },
+     {
+      "if": {
+       "nodot": "Bane of Agony"
+      },
+      "g": "bad",
+      "say": "Bane of Agony was missing. Put it up first."
+     },
+     {
+      "if": {
+       "nodot": "Siphon Life"
+      },
+      "g": "ok",
+      "say": "Siphon Life was missing."
+     },
+     {
+      "if": {
+       "gap_gte": 2
+      },
+      "g": "bad",
+      "say": "Nothing cast for 2 seconds before this."
+     },
+     {
+      "if": {
+       "gap_gte": 1
+      },
+      "g": "ok",
+      "say": "A short pause before this cast."
+     },
+     {
+      "g": "perfect",
+      "say": "All DoTs up, no pause."
+     }
+    ],
+    "strong": 8.2,
+    "middle": 13.0,
+    "unit": "% of Wracks with a DoT missing"
+   },
+   {
+    "t": "dot",
+    "k": "Corruption",
+    "h": "Corruption stays up",
+    "why": "An instant DoT that should never fall off.",
+    "dur": 18,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.5,
+    "good": 3,
+    "strong": 90.0,
+    "middle": 84.5,
+    "unit": "uptime %"
+   },
+   {
+    "t": "dot",
+    "k": "Bane of Agony",
+    "h": "Bane of Agony stays up",
+    "why": "Your biggest DoT. Recast it the moment it ends.",
+    "dur": 24,
+    "tick": 2,
+    "clip": true,
+    "perfect": 0.5,
+    "good": 2,
+    "strong": 92.3,
+    "middle": 88.2,
+    "unit": "uptime %"
+   },
+   {
+    "t": "dot",
+    "k": "Siphon Life",
+    "h": "Siphon Life stays up",
+    "why": "Ticks along with Wrack for thirty seconds per cast.",
+    "dur": 30,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.5,
+    "good": 3,
+    "strong": 87.4,
+    "middle": 83.2,
+    "unit": "uptime %"
+   },
+   {
+    "t": "cd",
+    "k": "Amplify Curse",
+    "h": "Amplify Curse on cooldown",
+    "why": "Makes the next Bane of Agony stronger.",
+    "cd": 180,
+    "hold": "Waits for the next Bane of Agony.",
+    "strong": 95.1,
+    "middle": 86.3,
+    "unit": "% of possible uses, logs that use it"
+   },
+   {
+    "t": "cast",
+    "k": "Shadow Bolt",
+    "h": "Shadow Bolt only when instant",
+    "why": "A slow Shadow Bolt takes time away from Wrack.",
+    "rules": [
+     {
+      "if": {
+       "buff": "Shadow Trance"
+      },
+      "g": "perfect",
+      "say": "Instant with Shadow Trance."
+     },
+     {
+      "g": "bad",
+      "say": "No Shadow Trance. Wrack was better."
+     }
+    ],
+    "strong": 1.3,
+    "middle": 4.4,
+    "unit": "% cast with a cast time"
+   }
+  ],
+  "notes": "Wrack channels 47% of the fight in middle logs and 55% in strong ones; worth showing as a number. Cutting Wrack early does not separate strong from middle (1 to 3 ticks: 40% and 39%), so there is no channel check. A full Wrack is 6 ticks, 1 s each. The name Shadow Trance and its use come from the spell list in the repo: ghost logs hold no buffs, only the cast time of 0 s. Show Siphon Life and Amplify Curse only when the player uses them. Casts in ghosts have no target, so a recast on a second enemy can look early here. Time with nothing being cast (all casts, after the global cooldown): 13% middle, 7% strong. gap_gte must be counted from the end of the last cast, channel or global cooldown."
+ },
+ "Warlock-Destruction": {
+  "checks": [
+   {
+    "t": "dot",
+    "k": "Immolate",
+    "h": "Immolate stays up",
+    "why": "Incinerate and Conflagrate both need it on the boss.",
+    "dur": 15,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.5,
+    "good": 3,
+    "strong": 73.9,
+    "middle": 66.2,
+    "unit": "uptime %"
+   },
+   {
+    "t": "cd",
+    "k": "Conflagrate",
+    "h": "Conflagrate on cooldown",
+    "why": "Instant damage, and it starts your Shadow buff for 20 seconds.",
+    "cd": 10,
+    "hold": null,
+    "strong": 70.8,
+    "middle": 58.4,
+    "unit": "% of possible uses"
+   },
+   {
+    "t": "cd",
+    "k": "Shadowburn",
+    "h": "Shadowburn on cooldown",
+    "why": "Keeps your Flame buff up for more Fire damage.",
+    "cd": 15,
+    "hold": null,
+    "strong": 82.3,
+    "middle": 73.8,
+    "unit": "% of possible uses"
+   },
+   {
+    "t": "cast",
+    "k": "Incinerate",
+    "h": "Incinerate into Immolate",
+    "why": "Incinerate hits harder on a burning target.",
+    "rules": [
+     {
+      "if": {
+       "nodot": "Immolate"
+      },
+      "g": "bad",
+      "say": "Immolate was missing. Cast it first."
+     },
+     {
+      "if": {
+       "gap_gte": 2
+      },
+      "g": "bad",
+      "say": "Nothing cast for 2 seconds before this."
+     },
+     {
+      "if": {
+       "gap_gte": 1
+      },
+      "g": "ok",
+      "say": "A short pause before this cast."
+     },
+     {
+      "g": "perfect",
+      "say": "Immolate up, no pause."
+     }
+    ],
+    "strong": 7.7,
+    "middle": 9.8,
+    "unit": "% of Incinerates without Immolate"
+   }
+  ],
+  "notes": "Few middle logs: 10, only 4 of them nearly all boss damage, so the gaps here use all fights and are less certain than for other specs. In the wider kill list (15 middle and 16 strong players) uses per minute go the same way for Conflagrate (3.2 and 3.7), Shadowburn (2.9 and 3.0) and Immolate (3.5 and 3.9), while Immolate uptime does not (69% and 66%). Bane of Doom (60 s cooldown) does not clearly separate strong from middle here, and others use Bane of Agony or Bane of Havoc: no check. The buffs are called Flame and Shadow in the live log. Immolate also hits at once, so an early recast while moving costs less than for a plain DoT. Corruption is used in only part of the logs, so no check. Time with nothing being cast (all casts, after the global cooldown): 26% middle, 15% strong. gap_gte must be counted from the end of the last cast, channel or global cooldown."
+ },
+ "Warlock-Demonology": {
+  "checks": [
+   {
+    "t": "cast",
+    "k": "Searing Pain",
+    "h": "No empty seconds",
+    "why": "Strong players leave half as many pauses between casts.",
+    "rules": [
+     {
+      "if": {
+       "gap_gte": 2
+      },
+      "g": "bad",
+      "say": "Nothing cast for 2 seconds before this."
+     },
+     {
+      "if": {
+       "gap_gte": 1
+      },
+      "g": "ok",
+      "say": "A short pause before this cast."
+     },
+     {
+      "g": "perfect",
+      "say": "No pause before this."
+     }
+    ],
+    "strong": 2.8,
+    "middle": 11.8,
+    "unit": "% of Searing Pain and Shadow Bolt after 1 s of nothing",
+    "onlyIf": 5
+   },
+   {
+    "t": "dot",
+    "k": "Corruption",
+    "h": "Corruption stays up",
+    "why": "Cheap damage while your other casts go on.",
+    "dur": 18,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.5,
+    "good": 3,
+    "strong": 78.2,
+    "middle": 62.0,
+    "unit": "uptime %, logs that use it",
+    "onlyIf": 1
+   },
+   {
+    "t": "cd",
+    "k": "Bane of Doom",
+    "h": "Bane of Doom every minute",
+    "why": "One big hit after 60 seconds for a single cast.",
+    "cd": 60,
+    "hold": "Not in the last 60 seconds of the fight.",
+    "strong": 77.4,
+    "middle": 57.2,
+    "unit": "% of possible uses with 60 s left"
+   },
+   {
+    "t": "cast",
+    "k": "Shadow Bolt",
+    "h": "Keep Demonic Brand up",
+    "why": "Searing Pain marks the boss, so your demon hits harder.",
+    "rules": [
+     {
+      "if": {
+       "nodot": "Demonic Brand"
+      },
+      "g": "ok",
+      "say": "Demonic Brand was gone. Searing Pain first."
+     },
+     {
+      "if": {
+       "gap_gte": 2
+      },
+      "g": "bad",
+      "say": "Nothing cast for 2 seconds before this."
+     },
+     {
+      "if": {
+       "gap_gte": 1
+      },
+      "g": "ok",
+      "say": "A short pause before this cast."
+     },
+     {
+      "g": "perfect",
+      "say": "Brand up, no pause."
+     }
+    ],
+    "strong": 8.3,
+    "middle": 17.6,
+    "unit": "% of Shadow Bolts more than 10 s after Searing Pain",
+    "onlyIf": 5
+   }
+  ],
+  "notes": "Two ways to play share this spec: Searing Pain as the main cast (with Immolate and Soul Fire) or Shadow Bolt as the main cast (without them). Run Soul Fire only when the player casts it, and the Shadow Bolt check only when Shadow Bolt is a main cast. Never grade a player for picking one of the two. Only 5 middle logs play Shadow Bolt, so Demonic Brand is the least certain check. The 10 s of Demonic Brand and the 35% of Decimation come from the tooltips in the repo, not from ghosts: ghosts hold no boss health. No Immolate check: uptime 67% and 73% among those who use it, too close with 17 middle logs. Time with nothing being cast (all casts, after the global cooldown): 23% middle, 8% strong. gap_gte must be counted from the end of the last cast, channel or global cooldown."
+ },
+ "Mage-Frost": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Cone of Cold",
+    "h": "Cone of Cold on bosses",
+    "why": "With Fingers of Frost it hits harder than Frostbolt, and it is instant.",
+    "cd": 10,
+    "hold": "Waits for Fingers of Frost.",
+    "strong": 47.4,
+    "middle": 6.0,
+    "unit": "% of possible uses"
+   },
+   {
+    "t": "cast",
+    "k": "Frostbolt",
+    "h": "No empty seconds",
+    "why": "Frostbolt is your main cast, so pauses cost the most.",
+    "rules": [
+     {
+      "if": {
+       "gap_gte": 2
+      },
+      "g": "bad",
+      "say": "Nothing cast for 2 seconds before this."
+     },
+     {
+      "if": {
+       "gap_gte": 1
+      },
+      "g": "ok",
+      "say": "A short pause before this cast."
+     },
+     {
+      "g": "perfect",
+      "say": "No pause before this."
+     }
+    ],
+    "strong": 5.5,
+    "middle": 13.8,
+    "unit": "% of Frostbolts after 1 s of nothing"
+   },
+   {
+    "t": "cast",
+    "k": "Ice Lance",
+    "h": "Ice Lance needs Fingers",
+    "why": "Without Fingers of Frost it hits for a fifth.",
+    "rules": [
+     {
+      "if": {
+       "buff": "Fingers of Frost"
+      },
+      "g": "perfect",
+      "say": "Used Fingers of Frost."
+     },
+     {
+      "g": "bad",
+      "say": "No Fingers of Frost. This hit for very little."
+     }
+    ],
+    "strong": 6.1,
+    "middle": 18.4,
+    "unit": "% of weak Ice Lances"
+   }
+  ],
+  "notes": "Only 9 middle logs with nearly all boss damage. The buff itself is not in the ghosts: Fingers of Frost is read from the size of the hit, and a target frozen by Frost Nova looks the same. Its buff name in a live log and its duration are not verified, so there is no proc check; once a live log shows it, Ice Lance and Cone of Cold are the spells that use it. Ice Barrier (30 s cooldown) is used equally often in middle and strong logs: no check. Cone of Cold needs melee range, so a far-out job in the fight is a fair reason to skip it. Missile Barrage is only part of some builds: no check. Time with nothing being cast (all casts, after the global cooldown): 22% middle, 11% strong. gap_gte must be counted from the end of the last cast, channel or global cooldown."
+ },
+ "Mage-Arcane": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Fire Blast",
+    "h": "Fire Blast on cooldown",
+    "why": "Instant, and every hit brings the next fast Pyroblast closer.",
+    "cd": 6,
+    "hold": null,
+    "strong": 74.7,
+    "middle": 59.3,
+    "unit": "% of possible uses"
+   },
+   {
+    "t": "cast",
+    "k": "Arcane Blast",
+    "h": "No empty seconds",
+    "why": "Strong players leave half as many pauses between casts.",
+    "rules": [
+     {
+      "if": {
+       "gap_gte": 2
+      },
+      "g": "bad",
+      "say": "Nothing cast for 2 seconds before this."
+     },
+     {
+      "if": {
+       "gap_gte": 1
+      },
+      "g": "ok",
+      "say": "A short pause before this cast."
+     },
+     {
+      "g": "perfect",
+      "say": "No pause before this."
+     }
+    ],
+    "strong": 5.2,
+    "middle": 10.9,
+    "unit": "% of Arcane Blasts after 1 s of nothing"
+   },
+   {
+    "t": "cd",
+    "k": "Presence of Mind",
+    "h": "Presence of Mind on cooldown",
+    "why": "Use it for an instant Arcane Wrath.",
+    "cd": 180,
+    "hold": null,
+    "strong": 92.4,
+    "middle": 75.0,
+    "unit": "% of possible uses"
+   },
+   {
+    "t": "cd",
+    "k": "Arcane Power",
+    "h": "Arcane Power on cooldown",
+    "why": "Your biggest cooldown. An early first use gives one more.",
+    "cd": 180,
+    "hold": null,
+    "strong": 94.7,
+    "middle": 82.3,
+    "unit": "% of possible uses"
+   },
+   {
+    "t": "cast",
+    "k": "Arcane Missiles",
+    "h": "Missiles only with Barrage",
+    "why": "Missile Barrage makes the channel fast.",
+    "rules": [
+     {
+      "if": {
+       "buff": "Missile Barrage"
+      },
+      "g": "perfect",
+      "say": "Used Missile Barrage."
+     },
+     {
+      "g": "bad",
+      "say": "No Missile Barrage. Too slow without it."
+     }
+    ],
+    "strong": 0.6,
+    "middle": 2.8,
+    "unit": "% of Arcane Missiles without the proc"
+   }
+  ],
+  "notes": "Heating Up lasts 20 s and is refreshed by every new stack (seen in a live log); two stacks make Pyroblast a 1.5 s cast. No Pyroblast check: slow casts are as rare in middle logs (2.5%) as in strong ones (3.4%). Arcane Missiles without the proc is a clear mistake but rare. No check for lost Missile Barrage procs: 18% are overwritten in both groups. No check for holding Pyroblast: both groups wait about 8 s after the second stack. Arcane Wrath: 2.7 and 3.0 casts a minute, same delays, so no check. The own buff called Arcane Blast lasts 18 s and adds about 10% to Fire Blast and Pyroblast; uptime is 85% and 88% over all fights, too close for a check. Time with nothing being cast (all casts, after the global cooldown): 24% middle, 14% strong. gap_gte must be counted from the end of the last cast, channel or global cooldown."
+ },
+ "Mage-Fire": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Fire Blast",
+    "h": "Fire Blast on cooldown",
+    "why": "Instant, and every hit brings the next fast Pyroblast closer.",
+    "cd": 6,
+    "hold": null,
+    "strong": 83.3,
+    "middle": 67.8,
+    "unit": "% of possible uses"
+   },
+   {
+    "t": "cast",
+    "k": "Scorch",
+    "h": "No empty seconds",
+    "why": "Scorch fills every pause between Fire Blast and Pyroblast.",
+    "rules": [
+     {
+      "if": {
+       "gap_gte": 2
+      },
+      "g": "bad",
+      "say": "Nothing cast for 2 seconds before this."
+     },
+     {
+      "if": {
+       "gap_gte": 1
+      },
+      "g": "ok",
+      "say": "A short pause before this cast."
+     },
+     {
+      "g": "perfect",
+      "say": "No pause before this."
+     }
+    ],
+    "strong": 4.3,
+    "middle": 11.2,
+    "unit": "% of Scorch and Fireball after 1 s of nothing"
+   },
+   {
+    "t": "buff",
+    "k": "Arcane Blast",
+    "h": "Keep the Arcane Blast buff",
+    "why": "One cast raises your Fire damage for 18 seconds.",
+    "dur": 18,
+    "perfect": 2,
+    "good": 5,
+    "strong": 67.3,
+    "middle": 54.6,
+    "unit": "uptime %, logs that use it"
+   },
+   {
+    "t": "cast",
+    "k": "Pyroblast",
+    "h": "No slow Pyroblasts",
+    "why": "Without Heating Up it takes six seconds.",
+    "rules": [
+     {
+      "if": {
+       "nobuff": "Heating Up"
+      },
+      "g": "bad",
+      "say": "No Heating Up. A very slow cast."
+     },
+     {
+      "g": "perfect",
+      "say": "Fast with Heating Up."
+     }
+    ],
+    "strong": 1.8,
+    "middle": 4.2,
+    "unit": "% of Pyroblasts slower than 2.1 s"
+   }
+  ],
+  "notes": "The engine must count Heating Up from the second stack on (stacks: 2 on that check): one stack does not make Pyroblast fast. 20 s and the refresh come from a live Arcane log. Holding Pyroblast for a third stack does not pay: hits are the same size after 1, 2, 3 or 4 Fire Blasts. A Pyroblast cast before the pull (opener) is slow on purpose: do not grade casts that start before the pull. Pyroblast leaves a DoT of 12 s with ticks every 3 s; strong players overwrite it often (half of their recasts), so there is no DoT check. Blast Wave (45 s) and Flamestrike are for groups only. Time with nothing being cast (all casts, after the global cooldown): 23% middle, 12% strong. gap_gte must be counted from the end of the last cast, channel or global cooldown."
+ },
+ "Priest-Shadow": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Mind Blast",
+    "h": "Mind Blast on cooldown",
+    "why": "Your hardest hit. Cast it as soon as it is ready.",
+    "cd": 7.5,
+    "hold": null,
+    "strong": 78.4,
+    "middle": 68.1,
+    "unit": "% of possible uses"
+   },
+   {
+    "t": "cd",
+    "k": "Shadow Word: Death",
+    "h": "Shadow Word: Death on cooldown",
+    "why": "Instant damage that middle logs often forget.",
+    "cd": 18,
+    "hold": null,
+    "strong": 79.8,
+    "middle": 54.0,
+    "unit": "% of possible uses"
+   },
+   {
+    "t": "channel",
+    "k": "Mind Flay",
+    "h": "Let Mind Flay finish",
+    "why": "Every cut channel loses its last tick.",
+    "full": 3,
+    "ok": 2,
+    "strong": 81.3,
+    "middle": 66.1,
+    "unit": "% of channels with 3 ticks"
+   },
+   {
+    "t": "dot",
+    "k": "Shadow Word: Pain",
+    "h": "Shadow Word: Pain stays up",
+    "why": "About a third of your damage comes from it.",
+    "dur": 24,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.5,
+    "good": 3,
+    "strong": 90.8,
+    "middle": 85.4,
+    "unit": "uptime %"
+   },
+   {
+    "t": "cd",
+    "k": "Inner Focus",
+    "h": "Use Inner Focus",
+    "why": "A free button that six in ten middle logs never press.",
+    "cd": 180,
+    "hold": null,
+    "strong": 65.8,
+    "middle": 35.6,
+    "unit": "% of possible uses"
+   },
+   {
+    "t": "cast",
+    "k": "Mind Flay",
+    "h": "No empty seconds",
+    "why": "Mind Flay fills every pause between the other spells.",
+    "rules": [
+     {
+      "if": {
+       "gap_gte": 2
+      },
+      "g": "bad",
+      "say": "Nothing cast for 2 seconds before this."
+     },
+     {
+      "if": {
+       "gap_gte": 1
+      },
+      "g": "ok",
+      "say": "A short pause before this cast."
+     },
+     {
+      "g": "perfect",
+      "say": "No pause before this."
+     }
+    ],
+    "strong": 6.4,
+    "middle": 11.2,
+    "unit": "% of Mind Flays after 1 s of nothing"
+   },
+   {
+    "t": "cd",
+    "k": "Devouring Plague",
+    "h": "Devouring Plague on cooldown",
+    "why": "Cooldown and duration are both 24 seconds, so recast at once.",
+    "cd": 24,
+    "hold": null,
+    "strong": 90.4,
+    "middle": 83.6,
+    "unit": "% of possible uses"
+   }
+  ],
+  "notes": "What to spend Inner Focus on is open: strong players cast Mind Flay (50%) or Mind Blast (36%) after it, middle ones Mind Blast (64%). Vampiric Embrace (30 s cooldown) is used less by strong players, but it helps the group, so there is no check. Shadow Word: Death hurts the caster: low health is a fair reason to wait, and the rules cannot see own health. Ghosts do not say which enemy a DoT went on, so early recasts here include second targets; the live log must grade per target. Time with nothing being cast (all casts, after the global cooldown): 22% middle, 14% strong. gap_gte must be counted from the end of the last cast, channel or global cooldown."
+ },
+ "Druid-Balance": {
+  "checks": [
+   {
+    "t": "dot",
+    "k": "Insect Swarm",
+    "h": "Insect Swarm stays up",
+    "why": "An instant DoT that should never fall off.",
+    "dur": 16,
+    "tick": 2,
+    "clip": true,
+    "perfect": 0.5,
+    "good": 2,
+    "strong": 85.8,
+    "middle": 76.6,
+    "unit": "uptime %"
+   },
+   {
+    "t": "dot",
+    "k": "Moonfire",
+    "h": "Moonfire stays up",
+    "why": "Instant damage and a DoT. Also your cast on the move.",
+    "dur": 15,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.5,
+    "good": 3,
+    "strong": 83.1,
+    "middle": 76.8,
+    "unit": "uptime %"
+   },
+   {
+    "t": "cast",
+    "k": "Starfire",
+    "h": "Starfire with Eclipse, no pauses",
+    "why": "Eclipse makes Starfire faster: 2.5 seconds instead of 3.",
+    "rules": [
+     {
+      "if": {
+       "nobuff": "Eclipse"
+      },
+      "g": "bad",
+      "say": "No Eclipse. Cast Wrath first."
+     },
+     {
+      "if": {
+       "gap_gte": 2
+      },
+      "g": "bad",
+      "say": "Nothing cast for 2 seconds before this."
+     },
+     {
+      "if": {
+       "gap_gte": 1
+      },
+      "g": "ok",
+      "say": "A short pause before this cast."
+     },
+     {
+      "g": "perfect",
+      "say": "With Eclipse, no pause."
+     }
+    ],
+    "strong": 3.1,
+    "middle": 6.1,
+    "unit": "% of Starfire and Wrath after 1 s of nothing"
+   }
+  ],
+  "notes": "The Wrath check needs one thing the rules do not have: the stacks of Eclipse. extra_rule holds that rule; put it first once the engine knows stacks, or count charges from the casts as the script does. Without it only the pause is graded, so hide the check until then. The charges are a model: +2 and a maximum of 4 fit the casts, but the stacks were not read from a log. Insect Swarm lasts 16 s in most logs and 14 s in others. Starfire without Eclipse is rare in both groups (3% and 4%) but a clear mistake; the numbers on that check are for pauses. Moonfire is often recast early on the move: with nothing else castable that is fine. Hurricane is for groups only. Innervate is about mana and helpers, no check. Time with nothing being cast (all casts, after the global cooldown): 17% middle, 8% strong. gap_gte must be counted from the end of the last cast, channel or global cooldown."
+ },
+ "Shaman-Elemental": {
+  "checks": [
+   {
+    "t": "dot",
+    "k": "Flame Shock",
+    "h": "Flame Shock stays up",
+    "why": "Instant, and its DoT runs while you cast Lightning Bolt.",
+    "dur": 21,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.5,
+    "good": 3,
+    "strong": 81.0,
+    "middle": 69.2,
+    "unit": "uptime %"
+   },
+   {
+    "t": "cast",
+    "k": "Lightning Bolt",
+    "h": "No empty seconds",
+    "why": "Lightning Bolt is your main cast, so pauses cost the most.",
+    "rules": [
+     {
+      "if": {
+       "gap_gte": 2
+      },
+      "g": "bad",
+      "say": "Nothing cast for 2 seconds before this."
+     },
+     {
+      "if": {
+       "gap_gte": 1
+      },
+      "g": "ok",
+      "say": "A short pause before this cast."
+     },
+     {
+      "g": "perfect",
+      "say": "No pause before this."
+     }
+    ],
+    "strong": 3.7,
+    "middle": 6.7,
+    "unit": "% of Lightning Bolts after 1 s of nothing"
+   },
+   {
+    "t": "cd",
+    "k": "Chain Lightning",
+    "h": "Chain Lightning on cooldown",
+    "why": "Same cast time as Lightning Bolt, and it jumps.",
+    "cd": 8,
+    "hold": null,
+    "strong": 54.7,
+    "middle": 38.2,
+    "unit": "% of possible uses"
+   },
+   {
+    "t": "cd",
+    "k": "Lightning Mastery",
+    "h": "Lightning Mastery on cooldown",
+    "why": "Fifteen seconds of Lightning Bolts at 1.5 instead of 2 seconds.",
+    "cd": 120,
+    "hold": null,
+    "strong": 91.0,
+    "middle": 81.0,
+    "unit": "% of possible uses"
+   }
+  ],
+  "notes": "The Lightning Bolt cast takes 1.5 s for 15 s after Lightning Mastery, and Chain Lightning loses its cooldown then: on groups strong players chain it, on one target they use both, so gaps under 8 s in that window are normal. On one target Chain Lightning hits about as hard as Lightning Bolt (0.9 times, without crits), so a missed cast is a small loss there; why middle logs skip it (mana or habit) is not visible. No Earth Shock check: shocks share a 6 s cooldown and one full Flame Shock does more (about 1,680 against 1,010), yet strong players use Earth Shock without Flame Shock up at least as often as middle ones (37% and 27%). Strong players often recast Flame Shock early, so ok is the lowest fair grade for that. Fire Nova and Magma Totem are for groups. Totem uptime is not in the ghosts. Time with nothing being cast (all casts, after the global cooldown): 23% middle, 12% strong. gap_gte must be counted from the end of the last cast, channel or global cooldown."
+ }
+}

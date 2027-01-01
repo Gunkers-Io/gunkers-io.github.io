@@ -1,0 +1,1037 @@
+{
+ "Rogue-Assassination": {
+  "checks": [
+   {
+    "t": "buff",
+    "k": "Slice and Dice",
+    "h": "Keep Slice and Dice up",
+    "why": "Your white swings slow down the moment it ends, about a quarter fewer hits.",
+    "dur": 30,
+    "durcp": [
+     13,
+     17,
+     22,
+     26,
+     30
+    ],
+    "perfect": 4,
+    "good": 9,
+    "strong": "8% of the fight surely without it",
+    "middle": "18% of the fight surely without it"
+   },
+   {
+    "t": "cast",
+    "k": "Eviscerate",
+    "h": "Eviscerate with Slice running",
+    "why": "Slice and Dice comes first. Then spend 4 or 5 points here.",
+    "rules": [
+     {
+      "if": {
+       "nobuff": "Slice and Dice"
+      },
+      "g": "bad",
+      "say": "Slice and Dice was down. Press that first."
+     },
+     {
+      "if": {
+       "cp_gte": 4
+      },
+      "g": "perfect",
+      "say": "4 or 5 points with Slice and Dice up."
+     },
+     {
+      "if": {
+       "cp_gte": 3
+      },
+      "g": "good",
+      "say": "3 points is fine, 4 is better."
+     },
+     {
+      "g": "bad",
+      "say": "Too few points. One more Mutilate first."
+     }
+    ],
+    "strong": "8.8 uses/min, 5.1% without Slice and Dice",
+    "middle": "7.03 uses/min, 12.1% without Slice and Dice"
+   },
+   {
+    "t": "cd",
+    "k": "Shank",
+    "h": "Shank every 10 seconds",
+    "why": "Strong logs fit more attacks into the three seconds after it.",
+    "cd": 10,
+    "hold": null,
+    "strong": "5.01 uses/min",
+    "middle": "4.69 uses/min"
+   },
+   {
+    "t": "cd",
+    "k": "Cold Blood",
+    "h": "Cold Blood early",
+    "why": "Press it in the first 15 seconds so a second one fits.",
+    "cd": 180,
+    "hold": null,
+    "strong": "89% of possible uses, first at 13 s",
+    "middle": "79% of possible uses, first at 15 s"
+   },
+   {
+    "t": "cast",
+    "k": "Cold Blood",
+    "h": "Cold Blood into Eviscerate",
+    "why": "Your next Eviscerate should take it, not a small hit.",
+    "rules": [
+     {
+      "if": {
+       "cp_gte": 4
+      },
+      "g": "perfect",
+      "say": "Points were ready for Eviscerate."
+     },
+     {
+      "g": "ok",
+      "say": "Build to 4 points first."
+     }
+    ],
+    "strong": "97.4% straight into Eviscerate",
+    "middle": "90.9% straight into Eviscerate"
+   }
+  ],
+  "notes": "Energy and combo points could not be checked, they are not in the saved logs. Rupture is used in only 8% of strong logs, so it gets no check. Garrote only opens the fight. Deadly Poison uptime is the same in both groups (94% and 93%). That Shank gives energy back is a guess from more casts after it (about 1.3 in seconds 1-3 against 0.9 before)."
+ },
+ "Rogue-Combat": {
+  "checks": [
+   {
+    "t": "buff",
+    "k": "Slice and Dice",
+    "h": "Keep Slice and Dice up",
+    "why": "Your white swings slow down the moment it ends, about a quarter fewer hits.",
+    "dur": 30,
+    "durcp": [
+     13,
+     17,
+     22,
+     26,
+     30
+    ],
+    "perfect": 4,
+    "good": 9,
+    "strong": "10% of the fight surely without it",
+    "middle": "17% of the fight surely without it"
+   },
+   {
+    "t": "cd",
+    "k": "Blade Flurry",
+    "h": "Blade Flurry on cooldown",
+    "why": "It makes you swing faster for 15 seconds, also on one target.",
+    "cd": 120,
+    "hold": null,
+    "strong": "78% of possible uses, first at 17 s",
+    "middle": "74% of possible uses, first at 24 s"
+   },
+   {
+    "t": "cast",
+    "k": "Eviscerate",
+    "h": "Eviscerate at full points",
+    "why": "Slice and Dice comes first. Then spend 5 points here.",
+    "rules": [
+     {
+      "if": {
+       "nobuff": "Slice and Dice"
+      },
+      "g": "bad",
+      "say": "Slice and Dice was down. Press that first."
+     },
+     {
+      "if": {
+       "cp_gte": 5
+      },
+      "g": "perfect",
+      "say": "5 points with Slice and Dice up."
+     },
+     {
+      "if": {
+       "cp_gte": 4
+      },
+      "g": "good",
+      "say": "4 points is fine."
+     },
+     {
+      "if": {
+       "cp_gte": 3
+      },
+      "g": "ok",
+      "say": "3 points is early."
+     },
+     {
+      "g": "bad",
+      "say": "Too few points. Keep building."
+     }
+    ],
+    "strong": "71% after 4+ builders, 7.5% without Slice and Dice",
+    "middle": "64% after 4+ builders, 14.6% without Slice and Dice"
+   },
+   {
+    "t": "cd",
+    "k": "Shank",
+    "h": "Shank every 8 seconds",
+    "why": "Strong logs fit more attacks into the three seconds after it.",
+    "cd": 8,
+    "hold": null,
+    "strong": "5.91 uses/min",
+    "middle": "5.23 uses/min"
+   },
+   {
+    "t": "cd",
+    "k": "Cold Blood",
+    "h": "Cold Blood early",
+    "why": "Press it in the first 20 seconds so a second one fits.",
+    "cd": 180,
+    "hold": null,
+    "strong": "77% of possible uses, first at 19 s",
+    "middle": "69% of possible uses, first at 28 s"
+   }
+  ],
+  "notes": "Energy and combo points could not be checked. Blade Flurry's 15 s (faster swings by about a quarter, damage up about half) is measured from swings. Adrenaline Rush is in 31% of strong and 58% of middle logs, so it is not a check. Shank is 8 s here and 10 s for the other rogue specs."
+ },
+ "Rogue-Subtlety": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Death Mark",
+    "h": "Death Mark every 10 seconds",
+    "why": "It bursts after 6 seconds for a big share of what you dealt meanwhile.",
+    "cd": 10,
+    "hold": null,
+    "strong": "4.44 uses/min",
+    "middle": "3.72 uses/min"
+   },
+   {
+    "t": "dot",
+    "k": "Garrote",
+    "h": "Garrote back right away",
+    "why": "Ghostly Strike lets you press it in the fight, so keep one ready.",
+    "dur": 27,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.3,
+    "good": 3,
+    "strong": "87% uptime",
+    "middle": "78% uptime"
+   },
+   {
+    "t": "dot",
+    "k": "Rupture",
+    "h": "Rupture when it ends",
+    "why": "Recasting early throws away the time that was left.",
+    "dur": 22,
+    "tick": 2,
+    "clip": true,
+    "perfect": 0.3,
+    "good": 2,
+    "durcp": [
+     null,
+     null,
+     18,
+     20,
+     22
+    ],
+    "strong": "82% uptime",
+    "middle": "71% uptime"
+   },
+   {
+    "t": "cd",
+    "k": "Shank",
+    "h": "Shank every 10 seconds",
+    "why": "It adds damage inside Death Mark and is ready often.",
+    "cd": 10,
+    "hold": null,
+    "strong": "4.97 uses/min",
+    "middle": "4.43 uses/min"
+   }
+  ],
+  "notes": "Garrote follows Ghostly Strike (72% of strong, 79% of middle casts, half of them within 2 s) or Vanish, so Ghostly Strike's 20 s cooldown is held for it and gets no check. Rupture length depends on points: 22 s at 5, 20 s at 4, 18 s at 3; strong logs use 4 as often as 5, so never mark a 4 point Rupture down. The 12% boss health in the Eviscerate rule is a choice that matches the last 20 s, not a measurement."
+ },
+ "Druid-Feral": {
+  "checks": [
+   {
+    "t": "dot",
+    "k": "Rip",
+    "h": "Rip again when it ends",
+    "why": "It is a fifth of your damage, and every gap costs.",
+    "dur": 12,
+    "tick": 2,
+    "clip": true,
+    "perfect": 0.3,
+    "good": 2,
+    "strong": "72% uptime",
+    "middle": "61% uptime"
+   },
+   {
+    "t": "dot",
+    "k": "Rake",
+    "h": "Rake again every 9 seconds",
+    "why": "Press it right after the last tick, a recast before that loses it.",
+    "dur": 9,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.3,
+    "good": 3,
+    "strong": "79% uptime",
+    "middle": "64% uptime"
+   },
+   {
+    "t": "rate",
+    "k": "Shred",
+    "h": "Shred, not Claw",
+    "why": "Shred hits about 40% harder than Claw. Get behind the boss.",
+    "strong": "1.21 Claws and 12.82 Shreds/min",
+    "middle": "3.8 Claws and 7.87 Shreds/min"
+   },
+   {
+    "t": "cd",
+    "k": "Shifting Power",
+    "h": "Shifting Power every 8 seconds",
+    "why": "You swing faster for 8 seconds and land more attacks right after it.",
+    "cd": 8,
+    "hold": null,
+    "strong": "5.25 uses/min",
+    "middle": "3.89 uses/min"
+   },
+   {
+    "t": "cast",
+    "k": "Ferocious Bite",
+    "h": "Bite only with Rip up",
+    "why": "Points go to Rip first. Bite is for spare points.",
+    "rules": [
+     {
+      "if": {
+       "hp_lte": 8
+      },
+      "g": "good",
+      "say": "Boss nearly dead, no time for Rip."
+     },
+     {
+      "if": {
+       "nodot": "Rip"
+      },
+      "g": "bad",
+      "say": "Rip was down. Put the points there."
+     },
+     {
+      "if": {
+       "cp_gte": 5
+      },
+      "g": "perfect",
+      "say": "5 points and Rip has time left."
+     },
+     {
+      "if": {
+       "cp_gte": 4
+      },
+      "g": "good",
+      "say": "4 points is fine."
+     },
+     {
+      "g": "ok",
+      "say": "Few points for a Bite."
+     }
+    ],
+    "strong": "76.3% with Rip up",
+    "middle": "57.2% with Rip up"
+   }
+  ],
+  "notes": "Rip lasts 12 s in most logs but 14 s in about a third of them, always the same within one player, so a talent or item adds a tick: if a lone Rip in the log runs 14 s, use 14. Its length does not depend on combo points. Energy could not be checked. Bosses you cannot get behind make Claw right, so Claw is never graded bad. Faerie Fire is pressed 2.7 times a minute by strong and 2.0 by middle logs, but what it gives was not provable, so no check."
+ },
+ "Warrior-Fury": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Whirlwind",
+    "h": "Whirlwind every 8 seconds",
+    "why": "Your hardest hit before Execute, also on one target.",
+    "cd": 8,
+    "hold": "In Execute phase it waits for Execute.",
+    "strong": "5.33 uses/min",
+    "middle": "4.59 uses/min"
+   },
+   {
+    "t": "cd",
+    "k": "Bloodthirst",
+    "h": "Bloodthirst every 6 seconds",
+    "why": "A steady hit that should never sit ready.",
+    "cd": 6,
+    "hold": "In Execute phase strong players nearly stop pressing it.",
+    "strong": "5.88 uses/min",
+    "middle": "5.49 uses/min"
+   },
+   {
+    "t": "cast",
+    "k": "Heroic Strike",
+    "h": "Spend spare rage",
+    "why": "Strong logs press Heroic Strike and Cleave far more, until Execute phase.",
+    "rules": [
+     {
+      "if": {
+       "hp_lte": 19
+      },
+      "g": "ok",
+      "say": "Execute phase: save the rage for Execute."
+     },
+     {
+      "if": {
+       "rage_gte": 50
+      },
+      "g": "perfect",
+      "say": "Plenty of rage, well spent."
+     },
+     {
+      "if": {
+       "rage_gte": 30
+      },
+      "g": "good",
+      "say": "Fine, as long as your main hits come first."
+     },
+     {
+      "g": "ok",
+      "say": "Low rage. Your main hits come first."
+     }
+    ],
+    "strong": "10.5/min with Cleave",
+    "middle": "8.1/min with Cleave"
+   },
+   {
+    "t": "cd",
+    "k": "Death Wish",
+    "h": "Death Wish every 3 minutes",
+    "why": "Your damage is about 40% higher for the 30 seconds it runs.",
+    "cd": 180,
+    "hold": "On kills under 2 minutes many strong players keep it for Execute.",
+    "strong": "89% of possible uses, first at 52 s",
+    "middle": "78% of possible uses, first at 25 s"
+   },
+   {
+    "t": "cast",
+    "k": "Recklessness",
+    "h": "Recklessness in Execute phase",
+    "why": "It lasts 15 seconds and your damage doubles, most of all with Execute.",
+    "rules": [
+     {
+      "if": {
+       "hp_lte": 25
+      },
+      "g": "perfect",
+      "say": "Boss low, Execute is ready."
+     },
+     {
+      "g": "ok",
+      "say": "Worth more once Execute is ready."
+     }
+    ],
+    "strong": "48% of logs, 25 s before the end",
+    "middle": "32% of logs, 44 s before the end",
+    "onlyIf": 1
+   }
+  ],
+  "notes": "Execute itself is not a check (no cooldown): 21.2 per minute strong and 18.2 middle once it starts. First Execute comes at 83% of the fight in strong logs; that it opens at 20% boss health could not be checked. Dropped for no difference: Reckless Swings (15 s), Berserker Rage (30 s), Bloodrage (60 s). Overpower and Rend after a stance swap are in more strong logs (1.1 against 0.5 Overpowers a minute), but when Overpower is available is not in the data. Grade Cleave with the same rules as Heroic Strike."
+ },
+ "Warrior-Arms": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Mortal Strike",
+    "h": "Mortal Strike every 6 seconds",
+    "why": "Your biggest source of damage. Press it before anything else.",
+    "cd": 6,
+    "hold": "In Execute phase it drops to about half, Execute comes first.",
+    "strong": "6.87 uses/min",
+    "middle": "5.82 uses/min"
+   },
+   {
+    "t": "dot",
+    "k": "Rend",
+    "h": "Rend up, never early",
+    "why": "Overpower shows up far more often while Rend is running.",
+    "dur": 21,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.3,
+    "good": 3,
+    "strong": "71% uptime",
+    "middle": "53% uptime"
+   },
+   {
+    "t": "cast",
+    "k": "Heroic Strike",
+    "h": "Spend spare rage",
+    "why": "Strong logs press Heroic Strike and Cleave more, until Execute phase.",
+    "rules": [
+     {
+      "if": {
+       "hp_lte": 19
+      },
+      "g": "ok",
+      "say": "Execute phase: save the rage for Execute."
+     },
+     {
+      "if": {
+       "rage_gte": 50
+      },
+      "g": "perfect",
+      "say": "Plenty of rage, well spent."
+     },
+     {
+      "if": {
+       "rage_gte": 30
+      },
+      "g": "good",
+      "say": "Fine, as long as your main hits come first."
+     },
+     {
+      "g": "ok",
+      "say": "Low rage. Your main hits come first."
+     }
+    ],
+    "strong": "5.4/min with Cleave",
+    "middle": "3.6/min with Cleave"
+   },
+   {
+    "t": "cd",
+    "k": "Slam",
+    "h": "Slam every 11 seconds",
+    "why": "A strong hit for one second of casting.",
+    "cd": 11,
+    "hold": "In Execute phase strong players stop casting it.",
+    "strong": "2.84 uses/min",
+    "middle": "2.31 uses/min"
+   },
+   {
+    "t": "cd",
+    "k": "Spearing Strike",
+    "h": "Spearing Strike every 15 seconds",
+    "why": "Easy extra hit, strong logs also keep it going during Execute.",
+    "cd": 15,
+    "hold": null,
+    "strong": "3.05 uses/min",
+    "middle": "2.63 uses/min"
+   },
+   {
+    "t": "rate",
+    "k": "Sweeping Strikes",
+    "h": "Sweeping Strikes on groups",
+    "why": "Your hits reach a second enemy, so use it whenever two stand together.",
+    "cd": 30,
+    "hold": "Only with two or more enemies.",
+    "strong": "0.83 uses/min",
+    "middle": "0.53 uses/min"
+   },
+   {
+    "t": "cast",
+    "k": "Recklessness",
+    "h": "Recklessness in Execute phase",
+    "why": "It lasts 15 seconds and your damage doubles, most of all with Execute.",
+    "rules": [
+     {
+      "if": {
+       "hp_lte": 25
+      },
+      "g": "perfect",
+      "say": "Boss low, Execute is ready."
+     },
+     {
+      "g": "ok",
+      "say": "Worth more once Execute is ready."
+     }
+    ],
+    "strong": "35% of logs, 28 s before the end",
+    "middle": "27% of logs, 33 s before the end",
+    "onlyIf": 1
+   }
+  ],
+  "notes": "Rend and Overpower: in logs with Rend up 20-80% of the time, 4.3 Overpowers a minute with Rend up, 1.6 without (Mortal Strike only 7.8 against 4.8, so it is not just time on the boss). When Overpower is available is not in the data, so no check on it. Slam's cooldown starts after its 1 s cast: 10 s from finish to next start. Execute: 15.6 per minute strong, 9.3 middle once it starts. Hamstring is pressed twice as often by strong logs but hits for 60, the reason is not provable. Reckless Swings dropped."
+ },
+ "Shaman-Enhancement": {
+  "checks": [
+   {
+    "t": "buff",
+    "k": "Magma Totem",
+    "h": "Magma Totem always down",
+    "why": "One totem does about twice the damage of Searing Totem on the boss.",
+    "dur": 40,
+    "perfect": 2,
+    "good": 8,
+    "src": "casts",
+    "strong": "72% of the fight hitting",
+    "middle": "41% of the fight hitting"
+   },
+   {
+    "t": "cd",
+    "k": "Fire Nova",
+    "h": "Fire Nova every 6 seconds",
+    "why": "It bursts from your fire totem, also on one target.",
+    "cd": 6,
+    "hold": null,
+    "strong": "4.97 uses/min",
+    "middle": "2.98 uses/min"
+   },
+   {
+    "t": "proc",
+    "k": "Maelstrom Ready!",
+    "h": "Lightning Bolt at Maelstrom Ready",
+    "why": "It is instant then and one of your hardest single hits.",
+    "buff": "Maelstrom Ready!",
+    "dur": null,
+    "use": [
+     "Lightning Bolt"
+    ],
+    "src": "casts",
+    "ok": 2,
+    "strong": "70.0% within 2 s",
+    "middle": "65.4% within 2 s"
+   },
+   {
+    "t": "dot",
+    "k": "Flame Shock",
+    "h": "Renew Flame Shock on time",
+    "why": "It beats an Earth Shock if it runs its full time.",
+    "dur": 21,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.3,
+    "good": 3,
+    "strong": "73% uptime",
+    "middle": "66% uptime"
+   },
+   {
+    "t": "cd",
+    "k": "Stormstrike",
+    "h": "Stormstrike every 8 seconds",
+    "why": "Your main weapon hit, press it the moment it is ready.",
+    "cd": 8,
+    "hold": null,
+    "strong": "6.51 uses/min",
+    "middle": "6.03 uses/min"
+   },
+   {
+    "t": "cd",
+    "k": "Earth Shock",
+    "h": "Earth Shock between Flame Shocks",
+    "why": "Use the shock whenever Flame Shock still has time left.",
+    "cd": 5.4,
+    "hold": "It shares its cooldown with Flame Shock.",
+    "shares": [
+     "Flame Shock"
+    ],
+    "strong": "5.1 uses/min",
+    "middle": "4.65 uses/min"
+   },
+   {
+    "t": "cd",
+    "k": "Rage of the Farseer",
+    "h": "Rage of the Farseer early",
+    "why": "Press it in the first 10 seconds so a second one fits.",
+    "cd": 180,
+    "hold": null,
+    "strong": "93% of possible uses, first at 7 s",
+    "middle": "89% of possible uses, first at 9 s"
+   }
+  ],
+  "notes": "Maelstrom Ready! is written to the log as a cast row, not only as a buff, so read it from the casts (src). How long it lasts could not be measured because nobody lets it run out. Magma Totem needs no buff either: count 40 s from the press, ended early by a new fire totem or Totemic Call. Fire Nova without any fire totem in the last 60 s is only 8% strong, 5% middle and can be a totem from before the pull. Mana was not checked."
+ },
+ "Paladin-Retribution": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Consecration",
+    "h": "Consecration every 8 seconds",
+    "why": "It runs 8 seconds, so a new one can always follow.",
+    "cd": 8,
+    "hold": null,
+    "strong": "4.85 uses/min",
+    "middle": "3.9 uses/min"
+   },
+   {
+    "t": "cast",
+    "k": "Seal of Righteousness",
+    "h": "Swap seals between swings",
+    "why": "The next swing after a swap hits with both seals.",
+    "rules": [
+     {
+      "if": {
+       "buff": "Seal of Command"
+      },
+      "g": "perfect",
+      "say": "Swapped from Command: the next swing gets both."
+     },
+     {
+      "if": {
+       "buff": "Seal of Righteousness"
+      },
+      "g": "bad",
+      "say": "It was already on. Swap to Command."
+     },
+     {
+      "g": "ok",
+      "say": "No seal was on."
+     }
+    ],
+    "strong": "25.4% of swings with both seals",
+    "middle": "20.9% of swings with both seals"
+   },
+   {
+    "t": "cast",
+    "k": "Seal of Command",
+    "h": "Do not repeat Command",
+    "why": "A seal lasts through Judgement. Swap it, do not press the same again.",
+    "rules": [
+     {
+      "if": {
+       "buff": "Seal of Righteousness"
+      },
+      "g": "perfect",
+      "say": "Swapped from Righteousness: the next swing gets both."
+     },
+     {
+      "if": {
+       "buff": "Seal of Command"
+      },
+      "g": "ok",
+      "say": "It was already on. Swap to Righteousness instead."
+     },
+     {
+      "g": "good",
+      "say": "Seal back on."
+     }
+    ],
+    "ignore": "rows at the same moment as Seal of Command damage",
+    "strong": "15.4% repeats",
+    "middle": "20.7% repeats"
+   },
+   {
+    "t": "cd",
+    "k": "Judgement",
+    "h": "Judgement every 8 seconds",
+    "why": "Free damage that fits between everything. Your seal stays on.",
+    "cd": 8,
+    "hold": null,
+    "strong": "6.82 uses/min",
+    "middle": "6.24 uses/min"
+   },
+   {
+    "t": "rate",
+    "k": "Hammer of Wrath",
+    "h": "Hammer of Wrath when ready",
+    "why": "Your hardest button once the boss is low.",
+    "cd": 6,
+    "hold": "Only works on a boss with low health.",
+    "strong": "1.68 uses/min",
+    "middle": "1.35 uses/min"
+   },
+   {
+    "t": "cd",
+    "k": "Holy Strike",
+    "h": "Holy Strike every 10 seconds",
+    "why": "A weapon hit that should never sit ready.",
+    "cd": 10,
+    "hold": null,
+    "strong": "5.27 uses/min",
+    "middle": "4.93 uses/min"
+   }
+  ],
+  "notes": "IMPORTANT for the engine: 55% of the Seal of Command cast rows are not presses, the log writes one each time the seal procs. Skip every row within 0.07 s of Seal of Command damage, or counts double. A few presses are missed or kept wrongly that way. Seal length could not be measured well (at least 30 s). Whether both seal buffs show at once after a swap was not visible. Exorcism (15 s) only works on some bosses. Logs with two or more Holy Shocks were left out."
+ },
+ "Paladin-Shockadin": {
+  "checks": [
+   {
+    "t": "cd",
+    "k": "Consecration",
+    "h": "Consecration every 8 seconds",
+    "why": "It runs 8 seconds, so a new one can always follow.",
+    "cd": 8,
+    "hold": null,
+    "strong": "5.53 uses/min",
+    "middle": "4.13 uses/min",
+    "n": [
+     74,
+     55
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Holy Shock",
+    "h": "Holy Shock every 10 seconds",
+    "why": "Your special button. Use it on the boss whenever it is ready.",
+    "cd": 10,
+    "hold": "A heal on a friend also uses it.",
+    "strong": "5.06 uses/min",
+    "middle": "4.52 uses/min",
+    "n": [
+     84,
+     75
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Judgement",
+    "h": "Judgement every 8 seconds",
+    "why": "Free damage that fits between everything. Your seal stays on.",
+    "cd": 8,
+    "hold": null,
+    "strong": "6.84 uses/min",
+    "middle": "6.12 uses/min",
+    "n": [
+     91,
+     82
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Holy Strike",
+    "h": "Holy Strike every 10 seconds",
+    "why": "A weapon hit that should never sit ready.",
+    "cd": 10,
+    "hold": null,
+    "strong": "5.31 uses/min",
+    "middle": "4.61 uses/min",
+    "n": [
+     88,
+     77
+    ]
+   },
+   {
+    "t": "rate",
+    "k": "Hammer of Wrath",
+    "h": "Hammer of Wrath when ready",
+    "why": "Your hardest button once the boss is low.",
+    "cd": 6,
+    "hold": "Only works on a boss with low health.",
+    "strong": "1.39 uses/min",
+    "middle": "1.16 uses/min",
+    "n": [
+     1.4,
+     1.2
+    ]
+   },
+   {
+    "t": "cd",
+    "k": "Divine Favor",
+    "h": "Divine Favor every 2 minutes",
+    "why": "Press it, then Holy Shock straight after.",
+    "cd": 120,
+    "hold": "Wait the few seconds until Holy Shock is ready.",
+    "strong": "75% of possible uses, first at 11 s",
+    "middle": "53% of possible uses, first at 21 s",
+    "n": [
+     94,
+     66
+    ]
+   }
+  ],
+  "notes": "Small set: 39 strong logs (parse 65 and up) and 18 middle logs (30 to 64) from data/builds, because the normal ghosts hold only 33. Many come from the same few players. The Seal of Command row problem is the same as for Retribution. Seal swapping is not checked: only a third of these logs use Seal of Righteousness. Holy Shocks used to heal could not be told apart."
+ },
+ "Hunter-BeastMastery": {
+  "checks": [
+   {
+    "t": "dot",
+    "k": "Serpent Sting",
+    "h": "Serpent Sting never drops",
+    "why": "Steady damage for one press. Renew it just as the last tick lands.",
+    "dur": 15,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.8,
+    "good": 3,
+    "strong": "83% uptime",
+    "middle": "73% uptime"
+   },
+   {
+    "t": "cd",
+    "k": "Aimed Shot",
+    "h": "Aimed or Multi on cooldown",
+    "why": "Aimed Shot for one enemy, Multi-Shot for two or more.",
+    "cd": 6,
+    "hold": "It shares its cooldown with Multi-Shot, so either one counts.",
+    "shares": [
+     "Multi-Shot"
+    ],
+    "strong": "6.1 of the two/min",
+    "middle": "4.6 of the two/min"
+   },
+   {
+    "t": "cd",
+    "k": "Bestial Wrath",
+    "h": "Bestial Wrath every 2 minutes",
+    "why": "Your pet is a third of your damage, so use this as soon as ready.",
+    "cd": 120,
+    "hold": null,
+    "strong": "88% of possible uses, first at 6 s",
+    "middle": "83% of possible uses, first at 8 s"
+   },
+   {
+    "t": "cd",
+    "k": "Summon Hawk",
+    "h": "Summon Hawk every 6 seconds",
+    "why": "Small but free to fit in, and it is instant.",
+    "cd": 6,
+    "hold": null,
+    "strong": "5.39 uses/min",
+    "middle": "4.85 uses/min"
+   },
+   {
+    "t": "cd",
+    "k": "Rapid Fire",
+    "h": "Rapid Fire early",
+    "why": "Press it at the start so a second one fits.",
+    "cd": 180,
+    "hold": null,
+    "strong": "88% of possible uses, first at 7 s",
+    "middle": "77% of possible uses, first at 10 s"
+   }
+  ],
+  "notes": "Arcane Shot gets no check: strong logs wait longer between two (20 s) than middle logs (14 s). Volley: about half are channelled for the full 6 ticks in both groups, no difference, so no check. Serpent Sting needs about half a second to fly, so pressing up to 0.8 s before the end is still clean. Hunter's Mark: one hunter per raid is enough. Aspects, mana and pet orders were not checked."
+ },
+ "Hunter-Marksmanship": {
+  "checks": [
+   {
+    "t": "dot",
+    "k": "Serpent Sting",
+    "h": "Serpent Sting never drops",
+    "why": "Steady damage for one press. Renew it just as the last tick lands.",
+    "dur": 15,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.8,
+    "good": 3,
+    "strong": "84% uptime",
+    "middle": "75% uptime"
+   },
+   {
+    "t": "cd",
+    "k": "Arcane Shot",
+    "h": "Arcane Shot every 4.5 seconds",
+    "why": "Instant and always worth it between your cast shots.",
+    "cd": 4.5,
+    "hold": null,
+    "strong": "7.79 uses/min",
+    "middle": "6.55 uses/min"
+   },
+   {
+    "t": "cd",
+    "k": "Aimed Shot",
+    "h": "Aimed or Multi on cooldown",
+    "why": "Aimed Shot for one enemy, Multi-Shot for two or more.",
+    "cd": 6,
+    "hold": "It shares its cooldown with Multi-Shot, so either one counts.",
+    "shares": [
+     "Multi-Shot"
+    ],
+    "strong": "5.8 of the two/min",
+    "middle": "5.0 of the two/min"
+   },
+   {
+    "t": "cd",
+    "k": "Sniper Shot",
+    "h": "Sniper Shot when ready",
+    "why": "One of your hardest shots on the boss. Start it when you can stand.",
+    "cd": 17.7,
+    "hold": "The 3.5 second cast needs a moment without moving.",
+    "cdEnd": 15,
+    "strong": "1.91 uses/min",
+    "middle": "1.48 uses/min"
+   },
+   {
+    "t": "cd",
+    "k": "Rapid Fire",
+    "h": "Rapid Fire early",
+    "why": "Press it at the start so a second one fits.",
+    "cd": 180,
+    "hold": null,
+    "strong": "92% of possible uses, first at 7 s",
+    "middle": "80% of possible uses, first at 7 s"
+   }
+  ],
+  "notes": "Sniper Shot: 15 s from the end of one cast to the start of the next, so 17.7 to 18.5 s from hit to hit (cdEnd is the 15 s). Volley shows no difference between strong and middle logs. No pet is a build, never a mistake. Whether a cast delays Auto Shot was not checked."
+ },
+ "Hunter-Survival": {
+  "checks": [
+   {
+    "t": "dot",
+    "k": "Serpent Sting",
+    "h": "Serpent Sting never drops",
+    "why": "The biggest gap to middle logs. One press gives more than two melee hits.",
+    "dur": 15,
+    "tick": 3,
+    "clip": true,
+    "perfect": 0.8,
+    "good": 3,
+    "strong": "64% uptime",
+    "middle": "42% uptime"
+   },
+   {
+    "t": "cd",
+    "k": "Immolation Trap",
+    "h": "A trap every 18 seconds",
+    "why": "Immolation for one enemy, Explosive for groups.",
+    "cd": 18,
+    "hold": "It shares its cooldown with Explosive Trap, so either one counts.",
+    "shares": [
+     "Explosive Trap"
+    ],
+    "strong": "2.09 traps/min",
+    "middle": "1.88 traps/min"
+   },
+   {
+    "t": "cd",
+    "k": "Raptor Strike",
+    "h": "Raptor Strike every 6 seconds",
+    "why": "Your hardest melee button, press it every time it is ready.",
+    "cd": 6,
+    "hold": null,
+    "strong": "5.92 uses/min",
+    "middle": "5.38 uses/min"
+   },
+   {
+    "t": "cd",
+    "k": "Mongoose Bite",
+    "h": "Mongoose Bite every 5 seconds",
+    "why": "A hard hit for a short cooldown.",
+    "cd": 5,
+    "hold": null,
+    "strong": "3.78 uses/min",
+    "middle": "3.34 uses/min"
+   },
+   {
+    "t": "cd",
+    "k": "Rapid Fire",
+    "h": "Rapid Fire early",
+    "why": "Press it at the start so a second one fits.",
+    "cd": 180,
+    "hold": null,
+    "strong": "80% of possible uses, first at 12 s",
+    "middle": "58% of possible uses, first at 12 s"
+   },
+   {
+    "t": "cd",
+    "k": "Arcane Shot",
+    "h": "Arcane Shot every 6 seconds",
+    "why": "Instant, and it fits between your melee hits.",
+    "cd": 6,
+    "hold": null,
+    "onlyIf": 6,
+    "strong": "6.22 uses/min",
+    "middle": "4.64 uses/min"
+   },
+   {
+    "t": "cd",
+    "k": "Strider Kick",
+    "h": "Strider Kick every 8 seconds",
+    "why": "Fills the space between Raptor Strike and Mongoose Bite.",
+    "cd": 8,
+    "hold": null,
+    "onlyIf": 6,
+    "strong": "5.74 uses/min",
+    "middle": "4.88 uses/min"
+   }
+  ],
+  "notes": "Two builds play this spec: with pet and Strider Kick, or without pet and with Arcane Shot and Multi-Shot. They hardly overlap (about 10 of 327 logs), so run the last two checks only when the raider pressed the button more than 5 times (onlyIf) and never advise the other build. Uses per minute of these two over all logs therefore show the mix of builds, compare the typical gaps instead. Wing Clip is pressed more by strong logs but hits for 65, reason not provable. Lacerating Strikes needs no button. Whether Mongoose Bite needs a dodge was not visible."
+ }
+}
