@@ -3,6 +3,8 @@
 import { CONSUMABLE, bottle, kindOf } from './group.js';
 // pressed in the fight. The log names the effect: a mana potion shows up as Restore Mana
 export const POTION = /potion|^restore (mana|energy)$|^mighty rage$|^great rage$|^(dark|demonic) rune$/i, NOOIL = /^(Rogue|Shaman)$/;
+// what goes on the weapon of this class
+export const edge = (c, s) => c === 'Warrior' || (c === 'Druid' && /Feral|Guardian/.test(s || '')) ? 'Weapon stone' : c === 'Hunter' ? 'Weapon oil or stone' : 'Weapon oil';
 const ORDER = { flask: 0, elixir: 1, food: 2, extra: 3 };
 export const atPull = L => [...new Set((L || []).filter(k => CONSUMABLE.test(k) && !/XP Boost|potion|healthstone|sapper|dynamite|grenade|bomb|dragonbreath|scroll|^restore|rune$|mana ruby|citrine|thistle|mighty rage/i.test(k)))].sort((a, b) => ORDER[kindOf(a)] - ORDER[kindOf(b)] || a.localeCompare(b));
 // u: what strong logs of this spec bring (tools/cons.mjs): food, flask, pot, oil in % of logs, el: how many elixirs, top: [[name, share]]
