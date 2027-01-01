@@ -24,7 +24,7 @@ jobs:
       - name: One version of all scripts, so a browser never mixes old and new ones
         run: |
           v=${GITHUB_SHA::8}
-          sed -i -E "s#(from|import) '(\./[a-z0-9-]+\.js)'#\1 '\2?v=$v'#g" /tmp/site/src/{app,home,pull-core,pull-view,role-core,role-view,replay-card,review,boss-view,review-core,review-load,raid-load,raid-core,board-core,board-view,insight,fair,score,replay,scene,group,duel,ghosts,read,ghost,data,vm,tidy,marks,quick,brief,cheese,cons}.js
+          sed -i -E "s#(from|import) '(\./[a-z0-9-]+\.js)'#\1 '\2?v=$v'#g" /tmp/site/src/{app,home,pull-core,pull-view,role-core,role-view,replay-card,review,boss-view,review-core,review-load,raid-load,raid-core,board-core,board-view,insight,fair,score,replay,scene,group,duel,ghosts,read,ghost,data,vm,tidy,marks,quick,brief,cheese,cons,gear,breakdown,fightlog}.js
           sed -i -E "s#src/(app|review|feedback|ghost)\.js\"#src/\1.js?v=$v\"#g" /tmp/site/{next,review,v3}.html
       - name: The saved ghosts, collected and simulated every night
         run: |
@@ -38,6 +38,7 @@ jobs:
           node tools/brief.mjs /tmp/site/data
           node tools/cons.mjs /tmp/benchmarks /tmp/site/data
           node tools/rank.mjs /tmp/benchmarks /tmp/site/data
+          node tools/gear.mjs /tmp/benchmarks /tmp/site/data
           du -sh /tmp/site/data/*
       - uses: actions/upload-pages-artifact@v3
         with: { path: /tmp/site }
